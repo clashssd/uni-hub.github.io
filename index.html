@@ -28,11 +28,16 @@
         <span class="nav-word">Uni-Hub</span>
       </a>
       <nav class="nav-links" id="navLinks">
-        <a href="#features">Features</a>
-        <a href="#themes">Themes</a>
-        <a href="#marketplace">Marketplace</a>
-        <a href="#build">Build</a>
-        <a class="nav-cta" href="#get">Get the app
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#playground" data-i18n="nav.playground">Playground</a>
+        <a href="#themes" data-i18n="nav.themes">Themes</a>
+        <a href="#marketplace" data-i18n="nav.marketplace">Marketplace</a>
+        <a href="#build" data-i18n="nav.build">Build</a>
+        <span class="nav-lang" id="langToggle" role="button" tabindex="0" aria-label="Switch language">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span data-i18n="nav.langBtn">RU</span>
+        </span>
+        <a class="nav-cta" href="#get" data-i18n="nav.get">Get the app
           <span class="nav-cta-ring"><span class="nav-cta-dot">↗</span></span>
         </a>
       </nav>
@@ -46,11 +51,12 @@
   <!-- Mobile expanded overlay -->
   <div class="nav-overlay" id="navOverlay" aria-hidden="true">
     <nav class="nav-overlay-links">
-      <a href="#features">Features</a>
-      <a href="#themes">Themes</a>
-      <a href="#marketplace">Marketplace</a>
-      <a href="#build">Build</a>
-      <a class="nav-overlay-cta" href="#get">Get the app</a>
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#playground" data-i18n="nav.playground">Playground</a>
+      <a href="#themes" data-i18n="nav.themes">Themes</a>
+      <a href="#marketplace" data-i18n="nav.marketplace">Marketplace</a>
+      <a href="#build" data-i18n="nav.build">Build</a>
+      <a class="nav-overlay-cta" href="#get" data-i18n="nav.get">Get the app</a>
     </nav>
   </div>
 
@@ -61,24 +67,19 @@
       <div class="hero-copy reveal">
         <span class="eyebrow">
           <span class="eyebrow-dot"></span>
-          Tauri · Rust · no front-end frameworks
+          <span data-i18n="hero.eyebrow">Tauri · Rust · no front-end frameworks</span>
         </span>
         <h1 class="hero-title">
-          A desktop <em>plugin hub</em><br />that feels like
-          <span class="hero-accent">hardware.</span>
+          <span data-i18n-html="hero.title"></span>
         </h1>
-        <p class="hero-sub">
-          Uni-Hub is a self-contained cross-platform hub with a live, OS-aware
-          marketplace, 20 premium themes, 8 icon packs and fully-customizable
-          Mac-style window chrome. One executable. Zero dependencies.
-        </p>
+        <p class="hero-sub" data-i18n="hero.sub"></p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#get">
-            <span>Download</span>
+            <span data-i18n="hero.download">Download</span>
             <span class="btn-ring"><span class="btn-arrow">↓</span></span>
           </a>
-          <a class="btn btn-ghost" href="#features">
-            <span>Explore</span>
+          <a class="btn btn-ghost" href="#playground">
+            <span data-i18n="hero.try">Try it live</span>
             <span class="btn-ring"><span class="btn-arrow">→</span></span>
           </a>
         </div>
@@ -93,13 +94,13 @@
       <figure class="hero-shot reveal" data-parallax>
         <div class="shot-shell">
           <div class="shot-core">
-            <img src="assets/screenshot.png" alt="Uni-Hub interface" width="1040" height="777" loading="eager" />
+            <img src="assets/screenshot.png" alt="Uni-Hub interface" width="1024" height="733" loading="eager" />
             <div class="shot-sheen" aria-hidden="true"></div>
           </div>
         </div>
         <figcaption>
-          <span class="shot-cap-tag">Live build</span>
-          <span>Real interface — 20 themes · Mac chrome · live marketplace</span>
+          <span class="shot-cap-tag" data-i18n="hero.liveTag">Live build</span>
+          <span data-i18n="hero.liveSub">Real interface — 20 themes · Mac chrome · live marketplace</span>
         </figcaption>
       </figure>
     </section>
@@ -107,24 +108,24 @@
     <!-- ═════════ FEATURES (asymmetrical bento) ═════════ -->
     <section class="section" id="features">
       <div class="sec-head reveal">
-        <span class="eyebrow"><span class="eyebrow-dot"></span>Capabilities</span>
-        <h2 class="sec-title">Machined, not<br />templated.</h2>
+        <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="feat.eyebrow">Capabilities</span></span>
+        <h2 class="sec-title" data-i18n-html="feat.title"></h2>
       </div>
 
       <div class="bento">
         <article class="card card-lg reveal" data-magnetic>
           <div class="card-core">
-            <span class="card-eyebrow">Window</span>
-            <h3>Custom Mac-style chrome</h3>
-            <p>Traffic lights on the right, drag-to-move, 4-corner resize and a right-click menu that drives the real OS window — opacity, chrome style and corner radius.</p>
+            <span class="card-eyebrow" data-i18n="feat.win.k">Window</span>
+            <h3 data-i18n="feat.win.t">Custom Mac-style chrome</h3>
+            <p data-i18n="feat.win.d"></p>
           </div>
         </article>
 
         <article class="card card-tall reveal" data-magnetic>
           <div class="card-core">
-            <span class="card-eyebrow">Themes</span>
-            <h3>20 premium presets</h3>
-            <p>Each is a full 12-color palette that recolors the entire UI on switch, with a per-card reset.</p>
+            <span class="card-eyebrow" data-i18n="feat.themes.k">Themes</span>
+            <h3 data-i18n="feat.themes.t">20 premium presets</h3>
+            <p data-i18n="feat.themes.d"></p>
             <div class="mini-swatches" aria-hidden="true">
               <span style="--c:#0a0a0b"></span><span style="--c:#e94560"></span>
               <span style="--c:#8b5cf6"></span><span style="--c:#06b6d4"></span>
@@ -136,43 +137,132 @@
 
         <article class="card reveal" data-magnetic>
           <div class="card-core">
-            <span class="card-eyebrow">Icons</span>
-            <h3>8 packs, Kubai default</h3>
-            <p>Kubai (animated), Lottie, Phosphor, Lucide, Tabler, Heroicons, Material — plus your own.</p>
+            <span class="card-eyebrow" data-i18n="feat.icons.k">Icons</span>
+            <h3 data-i18n="feat.icons.t">8 packs, Kubai default</h3>
+            <p data-i18n="feat.icons.d"></p>
           </div>
         </article>
 
         <article class="card reveal" data-magnetic>
           <div class="card-core">
-            <span class="card-eyebrow">Backgrounds</span>
-            <h3>Image · video · gradient</h3>
-            <p>A working opacity slider with zero blur artifacts on media.</p>
+            <span class="card-eyebrow" data-i18n="feat.bg.k">Backgrounds</span>
+            <h3 data-i18n="feat.bg.t">Image · video · gradient</h3>
+            <p data-i18n="feat.bg.d"></p>
           </div>
         </article>
 
         <article class="card reveal" data-magnetic>
           <div class="card-core">
-            <span class="card-eyebrow">Import</span>
-            <h3>Your fonts &amp; icons</h3>
-            <p>Drop in custom font and icon sets and they light up the whole hub instantly.</p>
+            <span class="card-eyebrow" data-i18n="feat.import.k">Import</span>
+            <h3 data-i18n="feat.import.t">Your fonts &amp; icons</h3>
+            <p data-i18n="feat.import.d"></p>
           </div>
         </article>
 
         <article class="card card-wide reveal" data-magnetic>
           <div class="card-core">
-            <span class="card-eyebrow">Marketplace</span>
-            <h3>A live, OS-aware registry</h3>
-            <p>Plugins auto-group by your OS and category — Utilities, Widgets, System, OS Tools — so every install lands in the section you defined.</p>
+            <span class="card-eyebrow" data-i18n="feat.mkt.k">Marketplace</span>
+            <h3 data-i18n="feat.mkt.t">A live, OS-aware registry</h3>
+            <p data-i18n="feat.mkt.d"></p>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- ═════════ PLAYGROUND (interactive demo) ═════════ -->
+    <section class="section" id="playground">
+      <div class="sec-head reveal">
+        <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="play.eyebrow">Try it live</span></span>
+        <h2 class="sec-title" data-i18n-html="play.title"></h2>
+        <p class="sec-sub" data-i18n="play.sub"></p>
+      </div>
+
+      <div class="playground reveal" id="playgroundBox">
+        <!-- Left: controls -->
+        <div class="pg-controls">
+          <div class="pg-group">
+            <span class="pg-label" data-i18n="play.theme">Theme</span>
+            <div class="pg-themes" id="pgThemes">
+              <button class="pg-swatch is-active" data-theme="oled" style="--sw:#0a0a0b;--ac:#e94560" aria-label="OLED"></button>
+              <button class="pg-swatch" data-theme="indigo" style="--sw:#0d1117;--ac:#5865f2" aria-label="Indigo"></button>
+              <button class="pg-swatch" data-theme="cyan" style="--sw:#0b0f1a;--ac:#22d3ee" aria-label="Cyan"></button>
+              <button class="pg-swatch" data-theme="violet" style="--sw:#141018;--ac:#8b5cf6" aria-label="Violet"></button>
+              <button class="pg-swatch" data-theme="ember" style="--sw:#0a0a0b;--ac:#f97316" aria-label="Ember"></button>
+            </div>
+          </div>
+
+          <div class="pg-group">
+            <span class="pg-label" data-i18n="play.icon">Icon pack</span>
+            <div class="pg-icons" id="pgIcons">
+              <button class="pg-icon is-active" data-icon="kubai"><span class="pg-ic-svg" data-ic="kubai"></span><em>Kubai</em></button>
+              <button class="pg-icon" data-icon="lucide"><span class="pg-ic-svg" data-ic="lucide"></span><em>Lucide</em></button>
+              <button class="pg-icon" data-icon="phosphor"><span class="pg-ic-svg" data-ic="phosphor"></span><em>Phosphor</em></button>
+              <button class="pg-icon" data-icon="tabler"><span class="pg-ic-svg" data-ic="tabler"></span><em>Tabler</em></button>
+            </div>
+          </div>
+
+          <div class="pg-group">
+            <span class="pg-label" data-i18n="play.bg">Background</span>
+            <div class="pg-bgrow">
+              <button class="pg-bg is-active" data-bg="none">—</button>
+              <button class="pg-bg" data-bg="gradient">◐</button>
+              <button class="pg-bg" data-bg="radial">●</button>
+            </div>
+            <div class="pg-op">
+              <input type="range" id="pgOpacity" min="10" max="100" value="45" aria-label="Background opacity" />
+              <span id="pgOpVal">45%</span>
+            </div>
+          </div>
+
+          <div class="pg-group">
+            <span class="pg-label" data-i18n="play.plugins">Install a plugin</span>
+            <div class="pg-plugins" id="pgPlugins">
+              <button class="pg-plugin" data-plugin="weather">
+                <span class="pp-ic" data-ic="sun"></span>
+                <span class="pp-txt"><b>Weather</b><i data-i18n="play.pWeather">Live temperature + humidity</i></span>
+              </button>
+              <button class="pg-plugin" data-plugin="sysinfo">
+                <span class="pp-ic" data-ic="cpu"></span>
+                <span class="pp-txt"><b>System Info</b><i data-i18n="play.pSys">CPU · RAM · uptime</i></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: live app preview -->
+        <div class="pg-preview" id="pgPreview" data-theme="oled" data-bg="none">
+          <div class="pg-bg-layer" aria-hidden="true"></div>
+          <div class="pg-chrome">
+            <div class="pg-rail" id="pgRail">
+              <span class="pg-rail-logo"></span>
+              <button class="pg-rail-item is-active" data-pane="home" title="Home"><span class="pg-ic-svg" data-railic="home"></span></button>
+              <button class="pg-rail-item" data-pane="plugins" title="Plugins"><span class="pg-ic-svg" data-railic="grid"></span></button>
+              <button class="pg-rail-item" data-pane="settings" title="Settings"><span class="pg-ic-svg" data-railic="gear"></span></button>
+            </div>
+            <div class="pg-window">
+              <div class="pg-titlebar">
+                <span class="pg-wtitle">Home</span>
+                <span class="pg-lights"><i class="l-red"></i><i class="l-yel"></i><i class="l-grn"></i></span>
+              </div>
+              <div class="pg-canvas" id="pgCanvas">
+                <div class="pg-empty" id="pgEmpty">
+                  <span class="pg-empty-ic" data-railic="grid"></span>
+                  <b data-i18n="play.empty">No plugins running yet</b>
+                  <i data-i18n="play.emptySub">Install a plugin to see its panel appear here</i>
+                </div>
+                <div class="pg-panel" id="pgPanel" hidden></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ═════════ THEMES ═════════ -->
     <section class="section" id="themes">
       <div class="sec-head reveal">
-        <span class="eyebrow"><span class="eyebrow-dot"></span>Palette</span>
-        <h2 class="sec-title">Twenty themes,<br />one switch away.</h2>
+        <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="themes.eyebrow">Palette</span></span>
+        <h2 class="sec-title" data-i18n-html="themes.title"></h2>
       </div>
       <div class="theme-wall reveal">
         <div class="theme-chip" style="--a:#0a0a0b;--b:#e94560">OLED</div>
@@ -183,42 +273,42 @@
         <div class="theme-chip" style="--a:#0a0a0b;--b:#f97316">Ember</div>
         <div class="theme-chip" style="--a:#0e0e14;--b:#f472b6">Rose</div>
         <div class="theme-chip" style="--a:#0a0a0b;--b:#06b6d4">Aqua</div>
-        <div class="theme-chip more">+12 more</div>
+        <div class="theme-chip more" data-i18n="themes.more">+12 more</div>
       </div>
     </section>
 
     <!-- ═════════ MARKETPLACE ═════════ -->
     <section class="section" id="marketplace">
       <div class="sec-head reveal">
-        <span class="eyebrow"><span class="eyebrow-dot"></span>Marketplace</span>
-        <h2 class="sec-title">Every plugin,<br />in its section.</h2>
+        <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="mkt.eyebrow">Marketplace</span></span>
+        <h2 class="sec-title" data-i18n-html="mkt.title"></h2>
       </div>
       <div class="mkt-grid reveal">
         <div class="mkt-col">
           <h4>Windows</h4>
-          <p>Utilities · Widgets · System · OS Tools</p>
+          <p data-i18n="mkt.cols">Utilities · Widgets · System · OS Tools</p>
         </div>
         <div class="mkt-col">
           <h4>Linux</h4>
-          <p>Utilities · Widgets · System · OS Tools</p>
+          <p data-i18n="mkt.cols">Utilities · Widgets · System · OS Tools</p>
         </div>
         <div class="mkt-col">
           <h4>macOS</h4>
-          <p>Utilities · Widgets · System · OS Tools</p>
+          <p data-i18n="mkt.cols">Utilities · Widgets · System · OS Tools</p>
         </div>
         <div class="mkt-col">
-          <h4>All systems</h4>
-          <p>Cross-platform plugins</p>
+          <h4 data-i18n="mkt.all">All systems</h4>
+          <p data-i18n="mkt.allSub">Cross-platform plugins</p>
         </div>
       </div>
-      <p class="mkt-note reveal">Catalog lives in a public repo — <a href="https://github.com/clashssd/uni-hub-catalog">uni-hub-catalog</a>. Add a plugin, open a PR, it ships.</p>
+      <p class="mkt-note reveal" data-i18n-html="mkt.note"></p>
     </section>
 
     <!-- ═════════ BUILD / DOCS ═════════ -->
     <section class="section" id="build">
       <div class="sec-head reveal">
-        <span class="eyebrow"><span class="eyebrow-dot"></span>Under the hood</span>
-        <h2 class="sec-title">No build step.<br />Just run.</h2>
+        <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="build.eyebrow">Under the hood</span></span>
+        <h2 class="sec-title" data-i18n-html="build.title"></h2>
       </div>
       <div class="build-grid">
         <div class="code reveal">
@@ -230,10 +320,10 @@ cargo tauri build
         </div>
         <div class="build-notes reveal">
           <ul>
-            <li><b>Tauri 2 + Rust</b> — native window, no Electron bloat.</li>
-            <li><b>Vanilla web UI</b> — HTML/CSS/JS, no front-end build pipeline.</li>
-            <li><b>Plugins</b> — drop a folder with a <code>manifest.json</code>, install from the hub.</li>
-            <li><b>Cross-platform</b> — one codebase for Windows, Linux and macOS.</li>
+            <li data-i18n-html="build.n1"></li>
+            <li data-i18n-html="build.n2"></li>
+            <li data-i18n-html="build.n3"></li>
+            <li data-i18n-html="build.n4"></li>
           </ul>
         </div>
       </div>
@@ -243,16 +333,16 @@ cargo tauri build
     <section class="section cta" id="get">
       <div class="cta-card reveal">
         <div class="cta-core">
-          <span class="eyebrow"><span class="eyebrow-dot"></span>Get Uni-Hub</span>
-          <h2 class="cta-title">Grab the build.</h2>
-          <p>One optimized executable. No installer, no telemetry, no front-end build.</p>
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="cta.eyebrow">Get Uni-Hub</span></span>
+          <h2 class="cta-title" data-i18n="cta.title">Grab the build.</h2>
+          <p data-i18n="cta.sub">One optimized executable. No installer, no telemetry, no front-end build.</p>
           <div class="cta-actions">
             <a class="btn btn-primary" href="https://github.com/clashssd/uni-hub/releases/tag/v0.1.0">
-              <span>Download v0.1.0</span>
+              <span data-i18n="cta.download">Download v0.1.0</span>
               <span class="btn-ring"><span class="btn-arrow">↓</span></span>
             </a>
             <a class="btn btn-ghost" href="https://github.com/clashssd/uni-hub">
-              <span>Source</span>
+              <span data-i18n="cta.source">Source</span>
               <span class="btn-ring"><span class="btn-arrow">↗</span></span>
             </a>
           </div>
@@ -270,15 +360,16 @@ cargo tauri build
         <span>Uni-Hub</span>
       </div>
       <div class="footer-links">
-        <a href="https://github.com/clashssd/uni-hub">GitHub</a>
-        <a href="https://github.com/clashssd/uni-hub-catalog">Catalog</a>
-        <a href="https://github.com/clashssd/uni-hub/releases">Release</a>
-        <a href="https://discord.com/users/clushssd">Discord</a>
+        <a href="https://github.com/clashssd/uni-hub" data-i18n="footer.github">GitHub</a>
+        <a href="https://github.com/clashssd/uni-hub-catalog" data-i18n="footer.catalog">Catalog</a>
+        <a href="https://github.com/clashssd/uni-hub/releases" data-i18n="footer.release">Release</a>
+        <a href="https://discord.com/users/clushssd" data-i18n="footer.discord">Discord</a>
       </div>
-      <span class="footer-note">© 2026 · Tauri 2 · Rust · vanilla JS</span>
+      <span class="footer-note" data-i18n="footer.note">© 2026 · Tauri 2 · Rust · vanilla JS</span>
     </div>
   </footer>
 
+  <script src="i18n.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

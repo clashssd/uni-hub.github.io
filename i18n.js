@@ -1,0 +1,234 @@
+/* ═══ Uni-Hub site — i18n (EN default, RU alternate) ═══
+   Every translatable node in index.html carries data-i18n (text)
+   or data-i18n-html (rich text). Keys below are the source of truth.
+   Language persists in localStorage('unihub.lang'); default = 'en'. */
+
+const I18N = {
+  en: {
+    "nav.features": "Features",
+    "nav.playground": "Playground",
+    "nav.themes": "Themes",
+    "nav.marketplace": "Marketplace",
+    "nav.build": "Build",
+    "nav.langBtn": "RU",
+    "nav.get": "Get the app",
+
+    "hero.eyebrow": "Tauri · Rust · no front-end frameworks",
+    "hero.title": 'A desktop <em>plugin hub</em><br />that feels like<br /><span class="hero-accent">hardware.</span>',
+    "hero.sub": "Uni-Hub is a self-contained cross-platform hub with a live, OS-aware marketplace, 20 premium themes, 8 icon packs and fully-customizable Mac-style window chrome. One executable. Zero dependencies.",
+    "hero.download": "Download",
+    "hero.try": "Try it live",
+    "hero.liveTag": "Live build",
+    "hero.liveSub": "Real interface — 20 themes · Mac chrome · live marketplace",
+
+    "feat.eyebrow": "Capabilities",
+    "feat.title": "Machined, not<br />templated.",
+    "feat.win.k": "Window",
+    "feat.win.t": "Custom Mac-style chrome",
+    "feat.win.d": "Traffic lights on the right, drag-to-move, 4-corner resize and a right-click menu that drives the real OS window — opacity, chrome style and corner radius.",
+    "feat.themes.k": "Themes",
+    "feat.themes.t": "20 premium presets",
+    "feat.themes.d": "Each is a full 12-color palette that recolors the entire UI on switch, with a per-card reset.",
+    "feat.icons.k": "Icons",
+    "feat.icons.t": "8 packs, Kubai default",
+    "feat.icons.d": "Kubai (animated), Lottie, Phosphor, Lucide, Tabler, Heroicons, Material — plus your own.",
+    "feat.bg.k": "Backgrounds",
+    "feat.bg.t": "Image · video · gradient",
+    "feat.bg.d": "A working opacity slider with zero blur artifacts on media.",
+    "feat.import.k": "Import",
+    "feat.import.t": "Your fonts & icons",
+    "feat.import.d": "Drop in custom font and icon sets and they light up the whole hub instantly.",
+    "feat.mkt.k": "Marketplace",
+    "feat.mkt.t": "A live, OS-aware registry",
+    "feat.mkt.d": "Plugins auto-group by your OS and category — Utilities, Widgets, System, OS Tools — so every install lands in the section you defined.",
+
+    "play.eyebrow": "Try it live",
+    "play.title": "Don't take our word<br />for it — poke it.",
+    "play.sub": "This is a faithful, self-contained simulation of the real Settings panel. Switch themes, change the icon pack, dial the background opacity, and install a plugin — then watch its panel actually appear and update, just like the app.",
+    "play.theme": "Theme",
+    "play.icon": "Icon pack",
+    "play.bg": "Background",
+    "play.plugins": "Install a plugin",
+    "play.pWeather": "Live temperature + humidity",
+    "play.pSys": "CPU · RAM · uptime",
+    "play.empty": "No plugins running yet",
+    "play.emptySub": "Install a plugin to see its panel appear here",
+    "play.installed": "Installed ✓",
+    "play.panel": "Panel",
+    "play.closePanel": "Remove",
+    "play.wTemp": "Temperature",
+    "play.wHum": "Humidity",
+    "play.wCity": "Weather · Demo",
+    "play.sCpu": "CPU",
+    "play.sRam": "Memory",
+    "play.sUp": "Uptime",
+    "play.sSys": "System · Demo",
+
+    "themes.eyebrow": "Palette",
+    "themes.title": "Twenty themes,<br />one switch away.",
+    "themes.more": "+12 more",
+
+    "mkt.eyebrow": "Marketplace",
+    "mkt.title": "Every plugin,<br />in its section.",
+    "mkt.cols": "Utilities · Widgets · System · OS Tools",
+    "mkt.all": "All systems",
+    "mkt.allSub": "Cross-platform plugins",
+    "mkt.note": 'Catalog lives in a public repo — <a href="https://github.com/clashssd/uni-hub-catalog">uni-hub-catalog</a>. Add a plugin, open a PR, it ships.',
+
+    "build.eyebrow": "Under the hood",
+    "build.title": "No build step.<br />Just run.",
+    "build.n1": "<b>Tauri 2 + Rust</b> — native window, no Electron bloat.",
+    "build.n2": "<b>Vanilla web UI</b> — HTML/CSS/JS, no front-end build pipeline.",
+    "build.n3": "<b>Plugins</b> — drop a folder with a <code>manifest.json</code>, install from the hub.",
+    "build.n4": "<b>Cross-platform</b> — one codebase for Windows, Linux and macOS.",
+
+    "cta.eyebrow": "Get Uni-Hub",
+    "cta.title": "Grab the build.",
+    "cta.sub": "One optimized executable. No installer, no telemetry, no front-end build.",
+    "cta.download": "Download v0.1.0",
+    "cta.source": "Source",
+
+    "footer.github": "GitHub",
+    "footer.catalog": "Catalog",
+    "footer.release": "Release",
+    "footer.discord": "Discord",
+    "footer.note": "© 2026 · Tauri 2 · Rust · vanilla JS"
+  },
+
+  ru: {
+    "nav.features": "Возможности",
+    "nav.playground": "Песочница",
+    "nav.themes": "Темы",
+    "nav.marketplace": "Маркетплейс",
+    "nav.build": "Сборка",
+    "nav.langBtn": "EN",
+    "nav.get": "Скачать",
+
+    "hero.eyebrow": "Tauri · Rust · без front-end фреймворков",
+    "hero.title": 'Десктопный <em>хаб плагинов</em><br />который ощущается<br /><span class="hero-accent">как железо.</span>',
+    "hero.sub": "Uni-Hub — самодостаточный кроссплатформенный хаб с живым, осведомлённым о системе маркетплейсом, 20 премиальными темами, 8 пакетами иконок и полностью настраиваемым Mac-хромом окна. Один exe. Ноль зависимостей.",
+    "hero.download": "Скачать",
+    "hero.try": "Попробовать вживую",
+    "hero.liveTag": "Live сборка",
+    "hero.liveSub": "Настоящий интерфейс — 20 тем · Mac-хром · живой маркетплейс",
+
+    "feat.eyebrow": "Возможности",
+    "feat.title": "Прокачано,<br />а не по шаблону.",
+    "feat.win.k": "Окно",
+    "feat.win.t": "Свой Mac-хром",
+    "feat.win.d": "Светофоры справа, перетаскивание, resize за 4 уголка и меню по ПКМ, управляющее реальным окном ОС — прозрачность, стиль и радиус.",
+    "feat.themes.k": "Темы",
+    "feat.themes.t": "20 премиальных пресетов",
+    "feat.themes.d": "Каждая — полная палитра из 12 цветов, перекрашивающая весь интерфейс при переключении, с сбросом по карточке.",
+    "feat.icons.k": "Иконки",
+    "feat.icons.t": "8 паков, Kubai по умолчанию",
+    "feat.icons.d": "Kubai (анимированный), Lottie, Phosphor, Lucide, Tabler, Heroicons, Material — и свои.",
+    "feat.bg.k": "Фон",
+    "feat.bg.t": "Изображение · видео · градиент",
+    "feat.bg.d": "Рабочий слайдер прозрачности без артефактов размытия на медиа.",
+    "feat.import.k": "Импорт",
+    "feat.import.t": "Ваши шрифты и иконки",
+    "feat.import.d": "Заведите свой набор шрифтов и иконок — и они мгновенно оживят весь хаб.",
+    "feat.mkt.k": "Маркетплейс",
+    "feat.mkt.t": "Живой реестр с учётом ОС",
+    "feat.mkt.d": "Плагины автоматически группируются по ОС и категории — Утилиты, Виджеты, Система, OS Tools — и каждый инсталл попадает в свой раздел.",
+
+    "play.eyebrow": "Попробовать вживую",
+    "play.title": "Не верите на слово?<br />Потрогайте сами.",
+    "play.sub": "Это точная, самодостаточная симуляция настоящего панели настроек. Переключайте темы, меняйте пакет иконок, крутите прозрачность фона и устанавливайте плагин — и смотрите, как его панель реально появляется и обновляется, как в приложении.",
+    "play.theme": "Тема",
+    "play.icon": "Пакет иконок",
+    "play.bg": "Фон",
+    "play.plugins": "Установить плагин",
+    "play.pWeather": "Температура + влажность вживую",
+    "play.pSys": "CPU · RAM · аптайм",
+    "play.empty": "Пока нет запущенных плагинов",
+    "play.emptySub": "Установите плагин — и его панель появится здесь",
+    "play.installed": "Установлено ✓",
+    "play.panel": "Панель",
+    "play.closePanel": "Удалить",
+    "play.wTemp": "Температура",
+    "play.wHum": "Влажность",
+    "play.wCity": "Погода · Демо",
+    "play.sCpu": "CPU",
+    "play.sRam": "Память",
+    "play.sUp": "Аптайм",
+    "play.sSys": "Система · Демо",
+
+    "themes.eyebrow": "Палитра",
+    "themes.title": "Двадцать тем,<br />один переключатель.",
+    "themes.more": "+12 других",
+
+    "mkt.eyebrow": "Маркетплейс",
+    "mkt.title": "Каждый плагин —<br />в своём разделе.",
+    "mkt.cols": "Утилиты · Виджеты · Система · OS Tools",
+    "mkt.all": "Все системы",
+    "mkt.allSub": "Кроссплатформенные плагины",
+    "mkt.note": 'Каталог живёт в публичном репо — <a href="https://github.com/clashssd/uni-hub-catalog">uni-hub-catalog</a>. Добавьте плагин, откройте PR, он выйдет.',
+
+    "build.eyebrow": "Под капотом",
+    "build.title": "Без сборки.<br />Просто запуск.",
+    "build.n1": "<b>Tauri 2 + Rust</b> — нативное окно, без Electron-балласта.",
+    "build.n2": "<b>Ванильная web UI</b> — HTML/CSS/JS, без front-end пайплайна.",
+    "build.n3": "<b>Плагины</b> — положите папку с <code>manifest.json</code>, установите из хаба.",
+    "build.n4": "<b>Кроссплатформенно</b> — один кодовый базис для Windows, Linux и macOS.",
+
+    "cta.eyebrow": "Скачать Uni-Hub",
+    "cta.title": "Возьми сборку.",
+    "cta.sub": "Один оптимизированный exe. Без инсталлятора, без телеметрии, без front-end сборки.",
+    "cta.download": "Скачать v0.1.0",
+    "cta.source": "Исходники",
+
+    "footer.github": "GitHub",
+    "footer.catalog": "Каталог",
+    "footer.release": "Релиз",
+    "footer.discord": "Discord",
+    "footer.note": "© 2026 · Tauri 2 · Rust · vanilla JS"
+  }
+};
+
+let LANG = localStorage.getItem("unihub.lang") || "en";
+
+function t(key) {
+  return (I18N[LANG] && I18N[LANG][key]) ?? I18N.en[key] ?? key;
+}
+
+// Apply every translatable node for the current language.
+function applyI18n() {
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const v = t(el.getAttribute("data-i18n"));
+    if (v != null) el.textContent = v;
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    const v = t(el.getAttribute("data-i18n-html"));
+    if (v != null) el.innerHTML = v;
+  });
+  document.documentElement.lang = LANG;
+}
+
+function setLang(l) {
+  LANG = I18N[l] ? l : "en";
+  localStorage.setItem("unihub.lang", LANG);
+  applyI18n();
+  // The language button shows the *other* language you'd switch to.
+  document.querySelector("#langToggle [data-i18n='nav.langBtn']")
+    ?.setAttribute("data-i18n", LANG === "en" ? "nav.langBtn" : "nav.langBtn");
+  document.querySelectorAll("#langToggle [data-i18n='nav.langBtn']")
+    .forEach((el) => (el.textContent = LANG === "en" ? "RU" : "EN"));
+  // Re-render the live playground panels (they hold localized labels).
+  if (window.renderPlaygroundPanels) window.renderPlaygroundPanels();
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  applyI18n();
+  const tg = document.getElementById("langToggle");
+  if (tg) {
+    tg.addEventListener("click", () => setLang(LANG === "en" ? "ru" : "en"));
+    tg.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        setLang(LANG === "en" ? "ru" : "en");
+      }
+    });
+  }
+});
