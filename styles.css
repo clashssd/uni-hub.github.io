@@ -209,10 +209,9 @@ main { position: relative; z-index: 2; }
   font-weight: 800; line-height: 1.0; letter-spacing: -0.04em;
   margin: 26px 0 0;
 }
-.hero-title em { font-style: normal; color: var(--accent); }
+.hero-title em { font-style: normal; color: var(--text); }
 .hero-accent {
-  /* Clean monochrome emphasis — no multi-color wash.
-     Solid accent tint + a soft underline glow, OLED-safe. */
+  /* Fully clean monochrome — no gradient, no color wash. */
   color: var(--text);
   position: relative;
   display: inline-block;
@@ -704,12 +703,12 @@ main { position: relative; z-index: 2; }
 .pg-hub-tile {
   display: flex; flex-direction: column; align-items: center; gap: 4px;
   width: 118px; padding: 14px 10px; border-radius: 14px;
-  background: color-mix(in srgb, var(--pg-b, #e94560) 7%, transparent);
-  border: 1px solid color-mix(in srgb, var(--pg-b, #e94560) 22%, transparent);
+  background: color-mix(in srgb, var(--pg-a, #0a0a0b) 82%, var(--pg-b, #e94560) 12%);
+  border: 1px solid color-mix(in srgb, var(--pg-b, #e94560) 26%, transparent);
   cursor: pointer; transition: transform 260ms var(--spring), background 320ms var(--ease), border-color 320ms var(--ease);
   font-family: var(--font);
 }
-.pg-hub-tile:hover { transform: translateY(-3px) scale(1.02); background: color-mix(in srgb, var(--pg-b, #e94560) 13%, transparent); border-color: color-mix(in srgb, var(--pg-b, #e94560) 42%, transparent); }
+.pg-hub-tile:hover { transform: translateY(-3px) scale(1.02); background: color-mix(in srgb, var(--pg-a, #0a0a0b) 66%, var(--pg-b, #e94560) 24%); border-color: color-mix(in srgb, var(--pg-b, #e94560) 52%, transparent); }
 .pg-hub-tile b { font-size: 13px; font-weight: 700; color: var(--text); }
 .pg-hub-tile i { font-size: 11px; color: var(--text-dim); font-style: normal; }
 .pg-hub-tile .pp-ic { color: var(--pg-b, #e94560); }
