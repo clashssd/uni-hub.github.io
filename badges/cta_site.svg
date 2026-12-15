@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="115" height="24">
+  <rect width="115" height="24" rx="12" fill="#22d3ee"/>
+  <rect width="89" height="24" rx="12" fill="#1a1a1f"/>
+  <text x="44" y="15.5" text-anchor="middle" fill="#f4f4f5"
+        font-family="'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif"
+        font-size="11" font-weight="700">View Site</text>
+  <text x="102" y="15.5" text-anchor="middle" fill="#ffffff"
+        font-family="'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif"
+        font-size="11" font-weight="700">Go</text>
+</svg>
