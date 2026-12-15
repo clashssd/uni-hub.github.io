@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uni-Hub — Cross-platform desktop plugin hub</title>
+<meta name="description" content="Uni-Hub is a cross-platform desktop plugin hub built with Tauri + Rust. 20 theme presets, 8 icon packs, OS-aware marketplace, custom window chrome.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<header class="nav">
+  <a class="nav-logo" href="#top">
+    <span class="nav-mark"></span>
+    <span class="nav-name">Uni-Hub</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#themes">Themes</a>
+    <a href="#marketplace">Marketplace</a>
+    <a href="#docs">Docs</a>
+    <a class="nav-cta" href="#get">Get Uni-Hub</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="top" class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <span class="hero-eyebrow">Tauri · Rust · Cross-platform</span>
+      <h1 class="hero-title">The plugin hub<br>for your desktop.</h1>
+      <p class="hero-sub">
+        Uni-Hub is a self-contained desktop app with a live marketplace, 20 premium
+        themes, 8 icon packs, and fully-customizable window chrome. Install plugins
+        from GitHub, theme everything, and make the window feel like yours.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#get">Download</a>
+        <a class="btn btn-ghost" href="#docs">Read the docs</a>
+      </div>
+      <div class="hero-badges">
+        <span class="badge"><i class="dot"></i> 20 theme presets</span>
+        <span class="badge"><i class="dot"></i> 8 icon packs</span>
+        <span class="badge"><i class="dot"></i> OS-aware marketplace</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <!-- SVG mock of the app: rail + home canvas + plugin card -->
+      <svg viewBox="0 0 560 400" width="100%" role="img" aria-label="Uni-Hub app mockup: a left rail with icon buttons and a home canvas showing a weather plugin card.">
+        <defs>
+          <linearGradient id="cardg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1a1a1f"/>
+            <stop offset="1" stop-color="#101013"/>
+          </linearGradient>
+          <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e94560" stop-opacity="0.35"/>
+            <stop offset="1" stop-color="#e94560" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- window -->
+        <rect x="8" y="8" width="544" height="384" rx="18" fill="#141417" stroke="rgba(255,255,255,0.08)"/>
+        <rect x="8" y="8" width="544" height="384" rx="18" fill="url(#glow)"/>
+        <!-- traffic lights (right, Mac style) -->
+        <circle cx="512" cy="30" r="5" fill="#ff5f57"/>
+        <circle cx="494" cy="30" r="5" fill="#febc2e"/>
+        <circle cx="476" cy="30" r="5" fill="#28c840"/>
+        <!-- title text -->
+        <text x="40" y="34" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1">UNI-HUB</text>
+        <!-- rail -->
+        <rect x="8" y="52" width="64" height="340" rx="0" fill="#101013"/>
+        <g fill="#1a1a1f" stroke="rgba(255,255,255,0.06)">
+          <rect x="16" y="64" width="48" height="48" rx="12"/>
+          <rect x="16" y="120" width="48" height="48" rx="12"/>
+          <rect x="16" y="176" width="48" height="48" rx="12"/>
+        </g>
+        <g fill="#e94560">
+          <circle cx="40" cy="88" r="4"/>
+          <circle cx="40" cy="144" r="4"/>
+          <circle cx="40" cy="200" r="4"/>
+        </g>
+        <!-- home canvas -->
+        <rect x="72" y="52" width="480" height="340" fill="#0a0a0b"/>
+        <text x="96" y="92" fill="#f4f4f5" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700">Home</text>
+        <!-- weather plugin card -->
+        <rect x="96" y="116" width="432" height="118" rx="14" fill="url(#cardg)" stroke="rgba(255,255,255,0.08)"/>
+        <circle cx="140" cy="175" r="26" fill="#e94560" opacity="0.14"/>
+        <circle cx="140" cy="175" r="26" fill="none" stroke="#e94560" stroke-opacity="0.5"/>
+        <text x="140" y="181" text-anchor="middle" fill="#e94560" font-family="JetBrains Mono, monospace" font-size="14">☀</text>
+        <text x="184" y="158" fill="#f4f4f5" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700">Weather Widget</text>
+        <text x="184" y="178" fill="#71717a" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Live temperature &amp; forecast</text>
+        <rect x="184" y="196" width="72" height="24" rx="12" fill="rgba(233,69,96,0.14)"/>
+        <text x="220" y="212" text-anchor="middle" fill="#e94560" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Enabled</text>
+        <!-- system info card -->
+        <rect x="96" y="252" width="206" height="120" rx="14" fill="url(#cardg)" stroke="rgba(255,255,255,0.08)"/>
+        <text x="118" y="288" fill="#f4f4f5" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">System Info</text>
+        <text x="118" y="308" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="10">CPU · RAM · Disk</text>
+        <g stroke="#2a2a31" stroke-width="4">
+          <line x1="118" y1="336" x2="180" y2="336"/>
+          <line x1="118" y1="352" x2="262" y2="352"/>
+        </g>
+        <g fill="#e94560">
+          <line x1="118" y1="336" x2="150" y2="336" stroke="#e94560" stroke-width="4"/>
+          <line x1="118" y1="352" x2="210" y2="352" stroke="#e94560" stroke-width="4"/>
+        </g>
+        <rect x="318" y="252" width="210" height="120" rx="14" fill="url(#cardg)" stroke="rgba(255,255,255,0.08)"/>
+        <text x="340" y="288" fill="#f4f4f5" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">+ Marketplace</text>
+        <text x="340" y="308" fill="#71717a" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Browse &amp; install plugins</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FEATURES ═══════════════ -->
+<section id="features" class="section">
+  <div class="section-head">
+    <span class="kicker">Features</span>
+    <h2>Everything is customizable — by design</h2>
+    <p>Uni-Hub ships with a rich set of controls. Every surface (themes, icons, fonts, backgrounds, window chrome, plugins) can be restyled or replaced without touching code.</p>
+  </div>
+  <div class="feature-grid">
+    <article class="feature">
+      <div class="feature-icon">◆</div>
+      <h3>20 theme presets</h3>
+      <p>A full 12-color palette (surface, accent, text, border layers) per theme, with a per-card reset. Switch live from Settings.</p>
+    </article>
+    <article class="feature">
+      <div class="feature-icon">✦</div>
+      <h3>8 icon packs</h3>
+      <p>Kubai (default, animated), Lottie, Phosphor, Lucide, Tabler, Heroicons, Material, and Custom. Switching a pack re-renders every rail icon.</p>
+    </article>
+    <article class="feature">
+      <div class="feature-icon">✎</div>
+      <h3>Custom fonts &amp; icons</h3>
+      <p>Import your own font files and icon SVGs. They slot straight into the theming system and survive a theme switch.</p>
+    </article>
+    <article class="feature">
+      <div class="feature-icon">▦</div>
+      <h3>Backgrounds, no blur artifacts</h3>
+      <p>Image, video, gradient or solid background with a working opacity slider. Media stays sharp — no backdrop blur bleeding through.</p>
+    </article>
+    <article class="feature">
+      <div class="feature-icon">⌗</div>
+      <h3>Custom window chrome</h3>
+      <p>Mac-style traffic lights on the right, drag the window by the title bar, resize from 4 corners, and a right-click menu for opacity, chrome style, and corner radius.</p>
+    </article>
+    <article class="feature">
+      <div class="feature-icon">⬡</div>
+      <h3>Help &amp; contact</h3>
+      <p>A built-in help menu with GitHub and Discord contact cards, themed to match the app's current palette.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ═════���═════════ THEMES ═══════════════ -->
+<section id="themes" class="section">
+  <div class="section-head">
+    <span class="kicker">Themes</span>
+    <h2>20 distinct looks, one click apart</h2>
+    <p>Each preset is a complete 12-color palette. Pick one, or use the per-card reset to return to defaults without losing the rest of your setup.</p>
+  </div>
+  <div class="swatch-wall">
+    <div class="swatch"><span>Obsidian</span><i class="sw" style="--a:#e94560;--b:#0a0a0b"></i></div>
+    <div class="swatch"><span>Neon</span><i class="sw" style="--a:#22d3ee;--b:#0a0a0b"></i></div>
+    <div class="swatch"><span>Aurora</span><i class="sw" style="--a:#34d399;--b:#0a0a0b"></i></div>
+    <div class="swatch"><span>Ember</span><i class="sw" style="--a:#f97316;--b:#0a0a0b"></i></div>
+    <div class="swatch"><span>Iris</span><i class="sw" style="--a:#8b5cf6;--b:#0a0a0b"></i></div>
+    <div class="swatch"><span>Cyan</span><i class="sw" style="--a:#06b6d4;--b:#0a0a0b"></i></div>
+    <div class="swatch"><span>Gold</span><i class="sw" style="--a:#facc15;--b:#0a0a0b"></i></div>
+    <div class="swatch"><span>Rose</span><i class="sw" style="--a:#fb7185;--b:#0a0a0b"></i></div>
+  </div>
+  <p class="swatch-note">+ 12 more presets — all switchable live, all driven by the same 12 CSS variables.</p>
+</section>
+
+<!-- ═══════════════ MARKETPLACE ═══════════════ -->
+<section id="marketplace" class="section">
+  <div class="section-head">
+    <span class="kicker">Marketplace</span>
+    <h2>An OS-aware plugin catalog</h2>
+    <p>The marketplace is grouped by operating system, then by category. Every plugin lands in the section you define. The catalog and the plugins live in their own public repos — install by clicking a card.</p>
+  </div>
+  <div class="market-layout">
+    <div class="market-tree">
+      <div class="mt-node"><span class="mt-os">Windows</span></div>
+      <div class="mt-children">
+        <span class="mt-chip">Utilities</span>
+        <span class="mt-chip">Widgets</span>
+        <span class="mt-chip">System</span>
+        <span class="mt-chip">OS Tools</span>
+      </div>
+      <div class="mt-node"><span class="mt-os">Linux</span></div>
+      <div class="mt-children">
+        <span class="mt-chip">Utilities</span>
+        <span class="mt-chip">Widgets</span>
+        <span class="mt-chip">System</span>
+        <span class="mt-chip">OS Tools</span>
+      </div>
+      <div class="mt-node"><span class="mt-os">macOS</span></div>
+      <div class="mt-children">
+        <span class="mt-chip">Utilities</span>
+        <span class="mt-chip">Widgets</span>
+        <span class="mt-chip">System</span>
+        <span class="mt-chip">OS Tools</span>
+      </div>
+      <div class="mt-node"><span class="mt-os">All systems</span></div>
+      <div class="mt-children">
+        <span class="mt-chip">Utilities</span>
+        <span class="mt-chip">Widgets</span>
+        <span class="mt-chip">System</span>
+      </div>
+    </div>
+    <div class="market-cards">
+      <div class="mcard">
+        <div class="mcard-icon">☀</div>
+        <div>
+          <h4>Weather Widget</h4>
+          <p>Live temperature &amp; forecast.</p>
+          <span class="mcard-tag">Widgets</span>
+        </div>
+      </div>
+      <div class="mcard">
+        <div class="mcard-icon">⚙</div>
+        <div>
+          <h4>System Info</h4>
+          <p>CPU, RAM &amp; disk at a glance.</p>
+          <span class="mcard-tag">System</span>
+        </div>
+      </div>
+      <div class="mcard mcard-ghost">
+        <div class="mcard-icon">+</div>
+        <div>
+          <h4>More plugins…</h4>
+          <p>The catalog keeps growing.</p>
+          <span class="mcard-tag">Coming</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="repo-links">
+    <a class="rl" href="https://github.com/clashssd/uni-hub-catalog">📦 uni-hub-catalog</a>
+    <a class="rl" href="https://github.com/clashssd/plugins">🧩 plugins</a>
+  </div>
+</section>
+
+<!-- ═══════════════ DOCS / BUILD ═══════════════ -->
+<section id="docs" class="section">
+  <div class="section-head">
+    <span class="kicker">Docs</span>
+    <h2>Build it yourself</h2>
+    <p>Uni-Hub is Tauri + Rust with a vanilla-JS web UI — no build step for the front-end. Install the Tauri CLI once, then build.</p>
+  </div>
+  <div class="code-block">
+    <span class="cb-lang">bash</span>
+<pre><code># install the Tauri CLI once
+cargo install tauri-cli
+
+# run in dev (hot reload)
+cargo tauri dev
+
+# build a debug exe (enough during development)
+cargo tauri build --debug</code></pre>
+  </div>
+  <div class="docs-notes">
+    <p><strong>Windows:</strong> the exe lands in <code>src-tauri/target/debug/uni-hub.exe</code>.</p>
+    <p><strong>Repo layout:</strong> <code>src-tauri/</code> (Rust backend · window commands · plugin manager · marketplace), <code>ui/</code> (web UI · theming · icons), <code>catalog/</code> (local mirror of the marketplace catalog), <code>demo-plugins/</code> (plugin source).</p>
+  </div>
+</section>
+
+<!-- ═══════════════ GET ═══════════════ -->
+<section id="get" class="section get-section">
+  <div class="get-card">
+    <h2>Get Uni-Hub</h2>
+    <p>Clone the source and build, or grab the source zip. Releases with installers will land in the repo's Releases tab.</p>
+    <div class="get-actions">
+      <a class="btn btn-primary" href="https://github.com/clashssd/uni-hub">★ Star on GitHub</a>
+      <a class="btn btn-ghost" href="https://github.com/clashssd/uni-hub/archive/refs/heads/master.zip">Download source</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer">
+  <div class="footer-brand">
+    <span class="nav-mark"></span>
+    <span>Uni-Hub</span>
+  </div>
+  <div class="footer-links">
+    <a href="https://github.com/clashssd">GitHub</a>
+    <a href="https://github.com/clashssd/uni-hub">Source</a>
+    <a href="https://github.com/clashssd/uni-hub-catalog">Catalog</a>
+    <span class="footer-discord">Discord · clushssd</span>
+  </div>
+  <p class="footer-copy">© 2026 clashssd — built with Tauri + Rust.</p>
+</footer>
+
+</body>
+</html>
