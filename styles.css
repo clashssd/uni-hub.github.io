@@ -59,7 +59,7 @@ img { max-width: 100%; display: block; }
 .orb-a { width: 520px; height: 520px; top: -140px; left: -120px;
   background: radial-gradient(circle at 40% 40%, rgba(139,92,246,0.5), transparent 68%); }
 .orb-b { width: 460px; height: 460px; top: 30%; right: -160px;
-  background: radial-gradient(circle at 60% 50%, rgba(233,69,96,0.42), transparent 68%); }
+  background: radial-gradient(circle at 60% 50%, rgba(233,69,96,0.20), transparent 68%); }
 .orb-c { width: 380px; height: 380px; bottom: -80px; left: 22%;
   background: radial-gradient(circle at 50% 50%, rgba(34,211,238,0.28), transparent 68%); }
 
@@ -211,8 +211,19 @@ main { position: relative; z-index: 2; }
 }
 .hero-title em { font-style: normal; color: var(--accent); }
 .hero-accent {
-  background: linear-gradient(120deg, var(--accent), var(--accent-2) 60%, var(--cyan));
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  /* Clean monochrome emphasis — no multi-color wash.
+     Solid accent tint + a soft underline glow, OLED-safe. */
+  color: var(--text);
+  position: relative;
+  display: inline-block;
+}
+.hero-accent::after {
+  content: '';
+  position: absolute; left: 0; right: 0; bottom: -0.08em;
+  height: 0.09em;
+  background: linear-gradient(90deg, transparent, var(--accent) 28%, var(--accent) 72%, transparent);
+  opacity: 0.85;
+  border-radius: 2px;
 }
 .hero-sub {
   font-size: 18px; color: var(--text-dim); margin-top: 26px; max-width: 500px;
@@ -684,12 +695,27 @@ main { position: relative; z-index: 2; }
 .pg-canvas { flex: 1; padding: 18px; display: flex; flex-direction: column; gap: 16px; overflow: auto; }
 .pg-empty {
   flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 10px; text-align: center; min-height: 220px;
+  gap: 18px; text-align: center; min-height: 220px;
 }
+.pg-hub-head { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.pg-hub-head b { font-size: 14px; font-weight: 700; }
+.pg-hub-head i { font-size: 12px; color: var(--text-dim); font-style: normal; max-width: 240px; }
+.pg-hub-grid { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.pg-hub-tile {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  width: 118px; padding: 14px 10px; border-radius: 14px;
+  background: color-mix(in srgb, var(--pg-b, #e94560) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--pg-b, #e94560) 22%, transparent);
+  cursor: pointer; transition: transform 260ms var(--spring), background 320ms var(--ease), border-color 320ms var(--ease);
+  font-family: var(--font);
+}
+.pg-hub-tile:hover { transform: translateY(-3px) scale(1.02); background: color-mix(in srgb, var(--pg-b, #e94560) 13%, transparent); border-color: color-mix(in srgb, var(--pg-b, #e94560) 42%, transparent); }
+.pg-hub-tile b { font-size: 13px; font-weight: 700; color: var(--text); }
+.pg-hub-tile i { font-size: 11px; color: var(--text-dim); font-style: normal; }
+.pg-hub-tile .pp-ic { color: var(--pg-b, #e94560); }
+.pg-hub-tile .pp-ic svg { width: 26px; height: 26px; }
 .pg-empty-ic { color: var(--text-faint); opacity: 0.6; }
-.pg-empty-ic svg { width: 38px; height: 38px; }
-.pg-empty b { font-size: 14px; font-weight: 700; }
-.pg-empty i { font-size: 12px; color: var(--text-dim); font-style: normal; max-width: 240px; }
+.pg-empty-ic svg { width: 34px; height: 34px; }
 .pg-panel { flex: 1; }
 .pg-panel-in { animation: pgSlideUp 520ms var(--spring) both; }
 @keyframes pgSlideUp {

@@ -222,9 +222,14 @@
               </div>
               <div class="pg-canvas" id="pgCanvas">
                 <div class="pg-empty" id="pgEmpty">
-                  <span class="pg-empty-ic" data-railic="grid"></span>
-                  <b data-i18n="play.empty">No plugins running yet</b>
-                  <i data-i18n="play.emptySub">Install a plugin to see its panel appear here</i>
+                  <div class="pg-hub-head">
+                    <span class="pg-empty-ic" data-railic="grid"></span>
+                    <div><b data-i18n="play.empty">No plugins running yet</b><i data-i18n="play.emptySub">Pick one on the right — its panel appears live here</i></div>
+                  </div>
+                  <div class="pg-hub-grid">
+                    <button class="pg-hub-tile" data-hub="weather"><span class="pp-ic" data-ic="sun"></span><b>Weather</b><i data-i18n="play.hWeather">temp · humidity</i></button>
+                    <button class="pg-hub-tile" data-hub="sysinfo"><span class="pp-ic" data-ic="cpu"></span><b>System Info</b><i data-i18n="play.hSys">cpu · ram · uptime</i></button>
+                  </div>
                 </div>
                 <div class="pg-panel" id="pgPanel" hidden></div>
               </div>

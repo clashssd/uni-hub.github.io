@@ -396,6 +396,15 @@ if (shot) {
     });
   });
 
+  // ── Hub tiles in the empty state: clicking one installs + shows its panel ──
+  document.querySelectorAll(".pg-hub-tile").forEach((tile) => {
+    tile.addEventListener("click", () => {
+      const id = tile.dataset.hub;
+      const btn = document.querySelector(`.pg-plugin[data-plugin="${id}"]`);
+      if (btn && !state.installed[id]) btn.click();
+    });
+  });
+
   // Initial paint
   applyTheme();
   applyBg();
