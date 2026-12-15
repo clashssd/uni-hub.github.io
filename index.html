@@ -178,7 +178,61 @@
       </div>
 
       <div class="playground reveal" id="playgroundBox">
-        <!-- Left: controls -->
+        <!-- ═══ LEFT: the app itself (faithful mini mock of the real UI) ═══ -->
+        <div class="pg-app" id="pgApp" data-theme="oled" data-bg="none">
+          <div class="pg-bg-layer" aria-hidden="true"></div>
+
+          <!-- Mac-style title bar: logo+title on the left (drag zone), traffic lights on the RIGHT -->
+          <div class="pg-titlebar">
+            <div class="pg-titlebar-left">
+              <img src="assets/logo.png" alt="" class="pg-titlebar-logo" width="18" height="18" />
+              <span class="pg-titlebar-title">Uni-Hub</span>
+            </div>
+            <div class="pg-lights" aria-hidden="true"><i class="l-red"></i><i class="l-yel"></i><i class="l-grn"></i></div>
+          </div>
+
+          <div class="pg-body">
+            <!-- Slim icon rail (far left) — matches the real app's rail -->
+            <aside class="pg-rail">
+              <button class="pg-rail-item is-active" data-pane="home" title="Home"><span class="pg-ic-svg" data-railic="home"></span></button>
+              <button class="pg-rail-item" data-pane="settings" title="Settings"><span class="pg-ic-svg" data-railic="gear"></span></button>
+              <button class="pg-rail-item pg-rail-help" data-pane="help" title="Help"><span class="pg-ic-svg" data-railic="help"></span></button>
+            </aside>
+
+            <!-- Context panel (search + list) -->
+            <div class="pg-ctx">
+              <div class="pg-ctx-head">
+                <span class="pg-ctx-title" id="pgCtxTitle">Home</span>
+                <span class="pg-ctx-add" aria-hidden="true">+</span>
+              </div>
+              <div class="pg-search">
+                <span class="pg-ic-svg pg-search-ic" data-railic="search"></span>
+                <span data-i18n="play.search">Search plugins…</span>
+              </div>
+              <div class="pg-ctx-list" id="pgCtxList">
+                <div class="pg-ctx-empty" id="pgCtxEmpty" data-i18n="play.empty2">No plugins installed yet</div>
+              </div>
+            </div>
+
+            <!-- Main content (plugin panels) -->
+            <main class="pg-main" id="pgMain">
+              <div class="pg-main-top">
+                <span class="pg-main-title" id="pgMainTitle">Home</span>
+                <button class="pg-main-refresh"><span class="pg-ic-svg" data-railic="refresh"></span></button>
+              </div>
+              <div class="pg-canvas" id="pgCanvas">
+                <div class="pg-empty" id="pgEmpty">
+                  <span class="pg-empty-ic" data-railic="grid"></span>
+                  <b data-i18n="play.empty">No plugins running yet</b>
+                  <i data-i18n="play.emptySub">Install a plugin to see its panel appear here</i>
+                </div>
+                <div class="pg-panel" id="pgPanel" hidden></div>
+              </div>
+            </main>
+          </div>
+        </div>
+
+        <!-- ═══ RIGHT: controls that drive the app ═══ -->
         <div class="pg-controls">
           <div class="pg-group">
             <span class="pg-label" data-i18n="play.theme">Theme</span>
@@ -220,39 +274,69 @@
               <button class="pg-plugin" data-plugin="weather">
                 <span class="pp-ic" data-ic="sun"></span>
                 <span class="pp-txt"><b>Weather</b><i data-i18n="play.pWeather">Live temperature + humidity</i></span>
+                <span class="pp-state" aria-hidden="true"></span>
               </button>
               <button class="pg-plugin" data-plugin="sysinfo">
                 <span class="pp-ic" data-ic="cpu"></span>
                 <span class="pp-txt"><b>System Info</b><i data-i18n="play.pSys">CPU · RAM · uptime</i></span>
+                <span class="pp-state" aria-hidden="true"></span>
               </button>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Right: live app preview -->
-        <div class="pg-preview" id="pgPreview" data-theme="oled" data-bg="none">
-          <div class="pg-bg-layer" aria-hidden="true"></div>
-          <div class="pg-chrome">
-            <div class="pg-rail" id="pgRail">
-              <span class="pg-rail-logo"></span>
-              <button class="pg-rail-item is-active" data-pane="home" title="Home"><span class="pg-ic-svg" data-railic="home"></span></button>
-              <button class="pg-rail-item" data-pane="plugins" title="Plugins"><span class="pg-ic-svg" data-railic="grid"></span></button>
-              <button class="pg-rail-item" data-pane="settings" title="Settings"><span class="pg-ic-svg" data-railic="gear"></span></button>
-            </div>
-            <div class="pg-window">
-              <div class="pg-titlebar">
-                <span class="pg-wtitle">Home</span>
-                <span class="pg-lights"><i class="l-red"></i><i class="l-yel"></i><i class="l-grn"></i></span>
-              </div>
-              <div class="pg-canvas" id="pgCanvas">
-                <div class="pg-empty" id="pgEmpty">
-                  <span class="pg-empty-ic" data-railic="grid"></span>
-                  <b data-i18n="play.empty">No plugins running yet</b>
-                  <i data-i18n="play.emptySub">Install a plugin to see its panel appear here</i>
-                </div>
-                <div class="pg-panel" id="pgPanel" hidden></div>
-              </div>
-            </div>
+    <!-- ═════════ ROADMAP ═════════ -->
+    <section class="section" id="roadmap">
+      <div class="sec-head reveal">
+        <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="road.eyebrow">Roadmap</span></span>
+        <h2 class="sec-title" data-i18n-html="road.title"></h2>
+        <p class="sec-sub" data-i18n="road.sub"></p>
+      </div>
+
+      <div class="roadmap reveal" id="roadmapBox">
+        <!-- Phase 1 -->
+        <div class="rm-phase is-done">
+          <div class="rm-node"><span class="rm-check">✓</span></div>
+          <div class="rm-card">
+            <span class="rm-ver" data-i18n="road.v1">v0.1.0</span>
+            <h3 data-i18n="road.t1">Shipping core</h3>
+            <ul>
+              <li data-i18n="road.a1a">Windows release + signed exe</li>
+              <li data-i18n="road.a1b">Mac-style window chrome</li>
+              <li data-i18n="road.a1c">20 themes · 8 icon packs</li>
+              <li data-i18n="road.a1d">Custom backgrounds + opacity</li>
+              <li data-i18n="road.a1e">Plugin install/enable UI</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Phase 2 -->
+        <div class="rm-phase is-next">
+          <div class="rm-node"><span class="rm-pulse"></span></div>
+          <div class="rm-card">
+            <span class="rm-ver" data-i18n="road.v2">v0.2</span>
+            <h3 data-i18n="road.t2">Cross-platform + live marketplace</h3>
+            <ul>
+              <li data-i18n="road.a2a">Linux + macOS builds</li>
+              <li data-i18n="road.a2b">Real catalog with community plugins</li>
+              <li data-i18n="road.a2c">Plugin SDK + manifest schema v2</li>
+              <li data-i18n="road.a2d">Auto-update channel</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Phase 3 -->
+        <div class="rm-phase">
+          <div class="rm-node"><span class="rm-dash"></span></div>
+          <div class="rm-card">
+            <span class="rm-ver" data-i18n="road.v3">v1.0</span>
+            <h3 data-i18n="road.t3">Ecosystem</h3>
+            <ul>
+              <li data-i18n="road.a3a">Cloud sync of themes + plugins</li>
+              <li data-i18n="road.a3b">Public plugin marketplace + reviews</li>
+              <li data-i18n="road.a3c">i18n in-app (RU/EN/JA)</li>
+              <li data-i18n="road.a3d">Plugin dev tooling + CLI</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -351,6 +435,20 @@ cargo tauri build
     </section>
 
   </main>
+
+  <!-- ═════════ MARQUEE CAT (subtle, fixed bottom, slides L→R and loops) ═════════ -->
+  <div class="marquee-cat" aria-hidden="true">
+    <span class="marquee-cat-track">
+      <span class="marquee-cat-item">
+        <span class="marquee-cat-icon">🐈</span>
+        <span class="marquee-cat-text" data-i18n="cat.tag">Uni-Hub — one hub, every plugin</span>
+      </span>
+      <span class="marquee-cat-item">
+        <span class="marquee-cat-icon">🐈</span>
+        <span class="marquee-cat-text" data-i18n="cat.tag">Uni-Hub — one hub, every plugin</span>
+      </span>
+    </span>
+  </div>
 
   <!-- ═════════ FOOTER ═════════ -->
   <footer class="footer">

@@ -1,8 +1,8 @@
-﻿/* в•ђв•ђв•ђ Uni-Hub site вЂ” motion choreography в•ђв•ђв•ђ
+﻿/* ═══ Uni-Hub site — motion choreography ═══
    IntersectionObserver scroll reveals, fluid-island nav,
    magnetic button hover, gentle parallax on the hero shot. */
 
-// в”Ђв”Ђ Scroll reveal (IntersectionObserver, GPU-safe transform+opacity) в”Ђв”Ђ
+// ── Scroll reveal (IntersectionObserver, GPU-safe transform+opacity) ──
 const revealEls = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window) {
   const ro = new IntersectionObserver((entries) => {
@@ -19,7 +19,7 @@ if ("IntersectionObserver" in window) {
   revealEls.forEach((el) => el.classList.add("in"));
 }
 
-// в”Ђв”Ђ Nav: scroll state + mobile burger morph в”Ђв”Ђ
+// ── Nav: scroll state + mobile burger morph ──
 const nav = document.querySelector(".nav");
 const burger = document.getElementById("navBurger");
 const overlay = document.getElementById("navOverlay");
@@ -45,7 +45,7 @@ if (burger) {
   overlay.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
 }
 
-// в”Ђв”Ђ Magnetic hover (translate toward cursor, springy reset) в”Ђв”Ђ
+// ── Magnetic hover (translate toward cursor, springy reset) ──
 document.querySelectorAll("[data-magnetic]").forEach((el) => {
   const core = el.querySelector(".card-core") || el;
   let raf = 0;
@@ -67,7 +67,7 @@ document.querySelectorAll("[data-magnetic]").forEach((el) => {
   });
 });
 
-// в”Ђв”Ђ Gentle parallax on the hero screenshot (transform only, rAF-throttled) в”Ђв”Ђ
+// ── Gentle parallax on the hero screenshot (transform only, rAF-throttled) ──
 const shot = document.querySelector(".hero-shot .shot-shell");
 if (shot) {
   let pRaf = 0;
@@ -81,17 +81,18 @@ if (shot) {
 }
 
 
-/* в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ
-   PLAYGROUND вЂ” live interactive demo
-   Left: theme / icon / background / plugin-install controls.
-   Right: a mini app preview whose theme, rail icons, bg and
-   installed-plugin panels update in real time. Installing a
-   plugin makes its panel actually appear + animate (weather
-   ticks live temp/humidity, sysinfo shows animated bars).
-   в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ */
+/* ═══════════════════════════════════════════════════════════
+   PLAYGROUND — live interactive demo (faithful mini-app)
+   Left: the app itself (title bar w/ traffic lights on the RIGHT,
+   slim icon rail, context panel w/ search + installed list, and a
+   main content area where plugin panels actually appear + animate).
+   Right: controls — theme / icon pack / background+opacity /
+   plugin install toggles. Installing a plugin makes its panel
+   appear in the main area AND a row show up in the sidebar list.
+   ═══════════════════════════════════════════════════════════ */
 (function initPlayground() {
-  const box = document.getElementById("playgroundBox");
-  if (!box) return;
+  const app = document.getElementById("pgApp");
+  if (!app) return;
 
   const THEMES = {
     oled:   { a: "#0a0a0b", b: "#e94560" },
@@ -101,58 +102,71 @@ if (shot) {
     ember:  { a: "#0a0a0b", b: "#f97316" }
   };
 
-  // Icon packs: each defines SVG path sets for rail + plugin glyphs.
+  // Each icon pack defines SVG path sets for every glyph used in the mock.
   const ICON_PACKS = {
     kubai: {
       home:  '<path d="M4 11l8-6 8 6M6 9v9h12V9"/>',
       grid:  '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
       gear:  '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.5 4.5l2 2M17.5 17.5l2 2M2 12h3M19 12h3M4.5 19.5l2-2M17.5 6.5l2-2"/>',
       sun:   '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',
-      cpu:   '<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M4 10v4M4 12h3M17 10v4M17 12h3M10 4h4M10 4v3M14 4v3M10 20h4M10 20v-3M14 20v-3"/>'
+      cpu:   '<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M4 10v4M4 12h3M17 10v4M17 12h3M10 4h4M10 4v3M14 4v3M10 20h4M10 20v-3M14 20v-3"/>',
+      help:  '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.5 1-1.5 2M12 17h.01"/>',
+      search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+      refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/>'
     },
     lucide: {
       home:  '<path d="M3 10.5L12 3l9 7.5M5 9v11h14V9"/>',
       grid:  '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/>',
       gear:  '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
       sun:   '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
-      cpu:   '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>'
+      cpu:   '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>',
+      help:  '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.5 1-1.5 2M12 17h.01"/>',
+      search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+      refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/>'
     },
     phosphor: {
       home:  '<path d="M4 11l8-7 8 7M6 9v10h12V9M9 15h6v4H9z"/>',
       grid:  '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
       gear:  '<circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M6 6l1.5 1.5M16.5 16.5L18 18M6 18l1.5-1.5M16.5 7.5L18 6"/>',
       sun:   '<circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6L6.7 6.7M17.3 17.3l1.1 1.1M18.4 5.6L17.3 6.7M6.7 17.3l-1.1 1.1"/>',
-      cpu:   '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M8 2v3M12 2v3M16 2v3M8 19v3M12 19v3M16 19v3M2 8h3M2 12h3M2 16h3M19 8h3M19 12h3M19 16h3"/>'
+      cpu:   '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M8 2v3M12 2v3M16 2v3M8 19v3M12 19v3M16 19v3M2 8h3M2 12h3M2 16h3M19 8h3M19 12h3M19 16h3"/>',
+      help:  '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.5 1-1.5 2M12 17h.01"/>',
+      search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+      refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/>'
     },
     tabler: {
       home:  '<path d="M5 11l7-6 7 6M7 9v10h10V9"/><path d="M10 13h4v6h-4z"/>',
       grid:  '<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>',
       gear:  '<circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
       sun:   '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>',
-      cpu:   '<rect x="5" y="5" width="14" height="14"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>'
+      cpu:   '<rect x="5" y="5" width="14" height="14"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+      help:  '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.5 1-1.5 2M12 17h.01"/>',
+      search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+      refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/>'
     }
   };
 
-  let state = { theme: "oled", icon: "kubai", bg: "none", opacity: 45, panel: null };
+  let state = { theme: "oled", icon: "kubai", bg: "none", opacity: 45, pane: "home", installed: {} };
   let timers = [];
 
-  const preview = document.getElementById("pgPreview");
-  const rail = document.getElementById("pgRail");
-  const canvas = document.getElementById("pgCanvas");
+  const ctxList = document.getElementById("pgCtxList");
+  const ctxEmpty = document.getElementById("pgCtxEmpty");
+  const ctxTitle = document.getElementById("pgCtxTitle");
+  const mainTitle = document.getElementById("pgMainTitle");
   const empty = document.getElementById("pgEmpty");
   const panel = document.getElementById("pgPanel");
 
   function svgPack(name, pack) {
-    const paths = ICON_PACKS[pack][name] || ICON_PACKS.kubai[name];
-    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">${paths}</svg>`;
+    const paths = (ICON_PACKS[pack] && ICON_PACKS[pack][name]) || ICON_PACKS.kubai[name];
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">${paths}</svg>`;
   }
 
   // Inject all icon SVGs into their slots for the current pack.
   function refreshIcons() {
-    document.querySelectorAll("[data-railic]").forEach((el) => {
+    document.querySelectorAll("#pgApp [data-railic]").forEach((el) => {
       el.innerHTML = svgPack(el.getAttribute("data-railic"), state.icon);
     });
-    document.querySelectorAll("[data-ic].pg-ic-svg").forEach((el) => {
+    document.querySelectorAll("[data-ic].pg-ic-svg, .pp-ic[data-ic]").forEach((el) => {
       const key = el.getAttribute("data-ic");
       el.innerHTML = svgPack(key === "sun" ? "sun" : key === "cpu" ? "cpu" : "gear", state.icon);
     });
@@ -160,81 +174,94 @@ if (shot) {
 
   function applyTheme() {
     const th = THEMES[state.theme];
-    preview.dataset.theme = state.theme;
-    preview.style.setProperty("--pg-a", th.a);
-    preview.style.setProperty("--pg-b", th.b);
+    app.dataset.theme = state.theme;
+    app.style.setProperty("--pg-a", th.a);
+    app.style.setProperty("--pg-b", th.b);
   }
 
   function applyBg() {
-    preview.dataset.bg = state.bg;
-    document.getElementById("pgOpacity").value = state.opacity;
+    app.dataset.bg = state.bg;
+    const op = document.getElementById("pgOpacity");
+    op.value = state.opacity;
     document.getElementById("pgOpVal").textContent = state.opacity + "%";
-    const layer = preview.querySelector(".pg-bg-layer");
+    const layer = app.querySelector(".pg-bg-layer");
     if (layer) layer.style.opacity = state.bg === "none" ? 0 : state.opacity / 100;
   }
 
-  function clearTimers() {
-    timers.forEach(clearInterval);
-    timers = [];
+  function clearTimers() { timers.forEach(clearInterval); timers = []; }
+
+  // Render the installed-plugin list in the sidebar context panel.
+  function renderSidebar() {
+    const ids = Object.keys(state.installed).filter((id) => state.installed[id]);
+    if (ids.length === 0) {
+      ctxEmpty.style.display = "flex";
+      Array.from(ctxList.children).forEach((c) => { if (c !== ctxEmpty) c.remove(); });
+      return;
+    }
+    ctxEmpty.style.display = "none";
+    Array.from(ctxList.children).forEach((c) => { if (c !== ctxEmpty) c.remove(); });
+    const names = { weather: "Weather", sysinfo: "System Info" };
+    ids.forEach((id) => {
+      const row = document.createElement("div");
+      row.className = "pg-ctx-row is-installed";
+      row.dataset.plugin = id;
+      row.innerHTML = `<span class="pg-ic-svg" data-ic="${id === "weather" ? "sun" : "cpu"}"></span><span class="pg-ctx-row-name">${names[id]}</span><i class="pg-ctx-row-dot"></i>`;
+      ctxList.appendChild(row);
+      // clicking a sidebar row shows that plugin's panel in the main content
+      row.addEventListener("click", () => {
+        state.pane = "home";
+        document.querySelectorAll(".pg-rail-item").forEach((r) => r.classList.toggle("is-active", r.dataset.pane === "home"));
+        ctxTitle.textContent = "Home";
+        mainTitle.textContent = "Home";
+        showPanel(id);
+      });
+    });
+    refreshIcons();
   }
 
-  // Build the actual plugin panel content. This is what "really appears".
-  function buildPanel() {
+  // Build + show a plugin panel in the main content. This is what "really appears".
+  function showPanel(id) {
     clearTimers();
-    panel.hidden = false;
+    state.pane = "home";
+    document.querySelectorAll(".pg-rail-item").forEach((r) => r.classList.toggle("is-active", r.dataset.pane === "home"));
+    ctxTitle.textContent = "Home";
+    mainTitle.textContent = "Home";
     empty.hidden = true;
+    panel.hidden = false;
 
-    if (state.panel === "weather") {
+    if (id === "weather") {
       let temp = 21, hum = 48;
       panel.innerHTML = `
         <div class="pg-card">
           <div class="pg-card-head">
-            <span class="pg-ic-svg" data-panelic="sun"></span>
-            <b>${t("play.panelWeather")}</b>
+            <span class="pg-ic-svg" data-ic="sun"></span>
+            <b>${t("play.wCity")}</b>
             <span class="pg-card-pill">LIVE</span>
           </div>
           <div class="pg-wgrid">
-            <div class="pg-wstat">
-              <span class="pg-wlabel" data-i18n="play.wTemp">${t("play.wTemp")}</span>
-              <span class="pg-wval" id="pgTemp">${temp}В°</span>
-            </div>
-            <div class="pg-wstat">
-              <span class="pg-wlabel" data-i18n="play.wHum">${t("play.wHum")}</span>
-              <span class="pg-wval" id="pgHum">${hum}%</span>
-            </div>
+            <div class="pg-wstat"><span class="pg-wlabel">${t("play.wTemp")}</span><span class="pg-wval" id="pgTemp">${temp}\u00B0</span></div>
+            <div class="pg-wstat"><span class="pg-wlabel">${t("play.wHum")}</span><span class="pg-wval" id="pgHum">${hum}%</span></div>
           </div>
         </div>`;
       timers.push(setInterval(() => {
         temp = Math.round((18 + Math.random() * 8) * 10) / 10;
         hum = Math.round(40 + Math.random() * 25);
-        const el1 = document.getElementById("pgTemp");
-        const el2 = document.getElementById("pgHum");
-        if (el1) el1.textContent = temp + "В°";
-        if (el2) el2.textContent = hum + "%";
+        const e1 = document.getElementById("pgTemp"), e2 = document.getElementById("pgHum");
+        if (e1) e1.textContent = temp + "\u00B0";
+        if (e2) e2.textContent = hum + "%";
       }, 1600));
-    } else if (state.panel === "sysinfo") {
+    } else if (id === "sysinfo") {
       panel.innerHTML = `
         <div class="pg-card">
           <div class="pg-card-head">
-            <span class="pg-ic-svg" data-panelic="cpu"></span>
-            <b>${t("play.panelSys")}</b>
+            <span class="pg-ic-svg" data-ic="cpu"></span>
+            <b>${t("play.sSys")}</b>
             <span class="pg-card-pill">LIVE</span>
           </div>
           <div class="pg-srows">
-            <div class="pg-srow">
-              <span data-i18n="play.sCpu">${t("play.sCpu")}</span>
-              <div class="pg-bar"><i id="pgCpuBar" style="width:22%"></i></div>
-              <em id="pgCpuVal">22%</em>
-            </div>
-            <div class="pg-srow">
-              <span data-i18n="play.sRam">${t("play.sRam")}</span>
-              <div class="pg-bar"><i id="pgRamBar" style="width:48%"></i></div>
-              <em id="pgRamVal">48%</em>
-            </div>
-            <div class="pg-srow">
-              <span data-i18n="play.sUp">${t("play.sUp")}</span>
-              <em id="pgUp" class="pg-up">2d 04h 11m</em>
-            </div>
+            <div class="pg-srow"><span>${t("play.sCpu")}</span><div class="pg-bar"><i id="pgCpuBar" style="width:22%"></i></div><em id="pgCpuVal">22%</em></div>
+            <div class="pg-srow"><span>${t("play.sRam")}</span><div class="pg-bar"><i id="pgRamBar" style="width:48%"></i></div><em id="pgRamVal">48%</em></div>
+            <div class="pg-srow"><span>${t("play.sUp")}</span><em id="pgUp" class="pg-up">2d 04h 11m</em></div>
           </div>
         </div>`;
       let up = 2 * 86400 + 4 * 3600 + 11 * 60;
@@ -259,21 +286,22 @@ if (shot) {
     panel.classList.add("pg-panel-in");
   }
 
-  // Exposed so i18n re-render can repaint localized panel labels.
-  window.__redrawPlayground = function () {
-    document.querySelectorAll("#pgCanvas [data-i18n]").forEach((el) => {
-      el.textContent = t(el.getAttribute("data-i18n"));
-    });
-    document.querySelectorAll("#playground [data-i18n]").forEach((el) => {
-      el.textContent = t(el.getAttribute("data-i18n"));
-    });
-    document.querySelectorAll("#playground [data-i18n-html]").forEach((el) => {
-      el.innerHTML = t(el.getAttribute("data-i18n-html"));
-    });
-    if (panel && !panel.hidden) buildPanel();
+  function hideCanvas() {
+    clearTimers();
+    panel.hidden = true;
+    empty.hidden = false;
+  }
+
+  // Re-render localized labels + panels when the language flips.
+  window.renderPlaygroundPanels = function () {
+    document.querySelectorAll("#pgApp [data-i18n]").forEach((el) => { el.textContent = t(el.getAttribute("data-i18n")); });
+    document.querySelectorAll("#playground [data-i18n]").forEach((el) => { el.textContent = t(el.getAttribute("data-i18n")); });
+    document.querySelectorAll("#playground [data-i18n-html]").forEach((el) => { el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+    const active = Object.keys(state.installed).find((id) => state.installed[id]);
+    if (active) showPanel(active);
   };
 
-  // в”Ђв”Ђ Wire controls в”Ђв”Ђ
+  // ── Wire theme / icon / bg / opacity controls ──
   document.querySelectorAll(".pg-swatch").forEach((sw) => {
     sw.addEventListener("click", () => {
       document.querySelectorAll(".pg-swatch").forEach((s) => s.classList.remove("is-active"));
@@ -305,51 +333,65 @@ if (shot) {
   if (op) op.addEventListener("input", () => {
     state.opacity = parseInt(op.value, 10);
     document.getElementById("pgOpVal").textContent = state.opacity + "%";
-    const layer = preview.querySelector(".pg-bg-layer");
+    const layer = app.querySelector(".pg-bg-layer");
     if (layer) layer.style.opacity = state.bg === "none" ? 0 : state.opacity / 100;
   });
 
+  // ── Plugin install buttons (toggle) ──
   document.querySelectorAll(".pg-plugin").forEach((pl) => {
     pl.addEventListener("click", () => {
       const id = pl.dataset.plugin;
-      if (state.panel === id) {
-        // clicking again removes the panel (toggle)
-        clearTimers();
-        state.panel = null;
-        panel.hidden = true; panel.classList.remove("pg-panel-in");
-        empty.hidden = false;
-        document.querySelectorAll(".pg-plugin").forEach((p) => p.classList.remove("is-installed"));
+      if (state.installed[id]) {
+        // uninstall
+        state.installed[id] = false;
+        pl.classList.remove("is-installed");
+        const st = pl.querySelector(".pp-state"); if (st) st.textContent = "";
+        renderSidebar();
+        const still = Object.keys(state.installed).find((x) => state.installed[x]);
+        if (still) showPanel(still);
+        else if (state.pane === "home") hideCanvas();
       } else {
-        state.panel = id;
-        document.querySelectorAll(".pg-plugin").forEach((p) => {
-          p.classList.toggle("is-installed", p.dataset.plugin === id);
-          const txt = p.querySelector("b");
-          if (txt) txt.textContent = p.dataset.plugin === id ? "вњ“ " + p.querySelector("b").textContent.replace("вњ“ ", "") : txt.textContent.replace("вњ“ ", "");
-        });
-        // switch preview to the plugins pane
-        document.querySelectorAll(".pg-rail-item").forEach((r) => r.classList.toggle("is-active", r.dataset.pane === "plugins"));
-        document.querySelector(".pg-wtitle").textContent = t("play.plugins");
-        buildPanel();
+        state.installed[id] = true;
+        document.querySelectorAll(".pg-plugin").forEach((p) => p.classList.toggle("is-installed", p.dataset.plugin === id));
+        const st = pl.querySelector(".pp-state"); if (st) st.textContent = t("play.installed");
+        renderSidebar();
+        showPanel(id);
       }
     });
   });
 
-  // Rail pane switching
+  // ── Rail pane switching ──
   document.querySelectorAll(".pg-rail-item").forEach((ri) => {
     ri.addEventListener("click", () => {
-      document.querySelectorAll(".pg-rail-item").forEach((r) => r.classList.remove("is-active"));
-      ri.classList.add("is-active");
-      const title = document.querySelector(".pg-wtitle");
       const pane = ri.dataset.pane;
+      state.pane = pane;
+      document.querySelectorAll(".pg-rail-item").forEach((r) => r.classList.toggle("is-active", r === ri));
       if (pane === "home") {
-        title.textContent = "Home";
-        if (state.panel) { empty.hidden = true; } else { empty.hidden = false; panel.hidden = true; clearTimers(); }
-      } else if (pane === "plugins") {
-        title.textContent = t("play.plugins");
-        if (state.panel) { empty.hidden = true; } else { empty.hidden = false; }
+        ctxTitle.textContent = "Home";
+        mainTitle.textContent = "Home";
+        const anyInstalled = Object.keys(state.installed).some((x) => state.installed[x]);
+        if (anyInstalled) {
+          const first = Object.keys(state.installed).find((x) => state.installed[x]);
+          showPanel(first);
+        } else hideCanvas();
+      } else if (pane === "settings") {
+        ctxTitle.textContent = t("play.theme");
+        mainTitle.textContent = t("play.theme");
+        empty.hidden = true;
+        panel.hidden = false;
+        clearTimers();
+        panel.innerHTML = `<div class="pg-settings">` + [
+          ["Theme", state.theme], ["Icon pack", state.icon], ["Background", state.bg], ["Opacity", state.opacity + "%"]
+        ].map((r) => `<div class="pg-set-row"><span>${r[0]}</span><em>${r[1]}</em></div>`).join("") + `</div>`;
+        refreshIcons();
       } else {
-        title.textContent = "Settings";
-        empty.hidden = true; panel.hidden = true; clearTimers();
+        ctxTitle.textContent = "Help";
+        mainTitle.textContent = "Help";
+        empty.hidden = true;
+        panel.hidden = false;
+        clearTimers();
+        panel.innerHTML = `<div class="pg-help"><b>Help Center</b><i>${t("play.emptySub")}</i></div>`;
+        refreshIcons();
       }
     });
   });
