@@ -146,11 +146,11 @@ main { position: relative; z-index: 2; }
   background: rgba(5,5,5,0.86);
   backdrop-filter: blur(30px);
   -webkit-backdrop-filter: blur(30px);
-  display: flex; align-items: center; justify-content: center;
+  display: none; align-items: center; justify-content: center;
   opacity: 0; visibility: hidden;
   transition: opacity 520ms var(--ease), visibility 0s 520ms;
 }
-.nav-overlay.open { opacity: 1; visibility: visible; transition: opacity 520ms var(--ease); }
+.nav-overlay.open { display: flex; opacity: 1; visibility: visible; transition: opacity 520ms var(--ease); }
 .nav-overlay-links {
   display: flex; flex-direction: column; align-items: center; gap: 22px;
 }
