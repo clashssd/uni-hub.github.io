@@ -61,6 +61,7 @@ badge("Platform",  "Windows x64", C["green"], "platforms")
 # ── Hero row 2: links ──
 badge("Site",    "Live",    C["cyan"],   "site")
 badge("Release", "v0.1.2",  C["red"],    "release")
+badge("YouTube", "@clashssd", C["orange"],"youtube")
 badge("Discord", "clushssd", C["blue"],   "discord")
 
 # ── Featured stat chips ──
@@ -82,4 +83,4 @@ badge("plugins",        "Registry", C["dark"], "repo_plugins")
 badge("GitHub",  "clashssd", C["dark"], "footer_github")
 badge("Discord", "clushssd", C["blue"], "footer_discord")
 
-print(f"\n{22} SVG files written.")
+print(f"\n{23} SVG files written.")
