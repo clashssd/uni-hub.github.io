@@ -385,16 +385,26 @@ function setLang(l) {
   if (window.renderPlaygroundPanels) window.renderPlaygroundPanels();
 }
 
-window.addEventListener("DOMContentLoaded", () => {
+// The i18n script is placed at the end of <body>, so DOMContentLoaded may
+// have ALREADY fired by the time this file executes. Guard for both cases:
+// if the document is still "loading", wait for DOMContentLoaded; otherwise
+// applyI18n() now (the DOM is already fully parsed).
+if (document.readyState === "loading") {
+  window.addEventListener("DOMContentLoaded", applyI18n);
+} else {
   applyI18n();
+}
+
+// Language toggle — wire it up regardless of which branch above ran.
+(function wireLangToggle() {
   const tg = document.getElementById("langToggle");
-  if (tg) {
-    tg.addEventListener("click", () => setLang(LANG === "en" ? "ru" : "en"));
-    tg.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        setLang(LANG === "en" ? "ru" : "en");
-      }
-    });
-  }
-});
+  if (!tg) return;
+  const flip = () => setLang(LANG === "en" ? "ru" : "en");
+  tg.addEventListener("click", flip);
+  tg.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      flip();
+    }
+  });
+})();
