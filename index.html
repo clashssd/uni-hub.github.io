@@ -12,11 +12,10 @@
 </head>
 <body>
 
-  <!-- Ambient background orbs (fixed, pointer-events none) -->
+  <!-- Ambient background: a single soft rose glow, no multi-color gradient
+       wash (OLED stays monochrome; the accent is used surgically). -->
   <div class="orbs" aria-hidden="true">
-    <div class="orb orb-a"></div>
-    <div class="orb orb-b"></div>
-    <div class="orb orb-c"></div>
+    <div class="orb orb-solo"></div>
   </div>
   <div class="grain" aria-hidden="true"></div>
 
@@ -28,6 +27,7 @@
         <span class="nav-word">Uni-Hub</span>
       </a>
       <nav class="nav-links" id="navLinks">
+        <a href="#plus" data-i18n="nav.plus">Why</a>
         <a href="#features" data-i18n="nav.features">Features</a>
         <a href="#playground" data-i18n="nav.playground">Playground</a>
         <a href="#themes" data-i18n="nav.themes">Themes</a>
@@ -51,6 +51,7 @@
   <!-- Mobile expanded overlay -->
   <div class="nav-overlay" id="navOverlay" aria-hidden="true">
     <nav class="nav-overlay-links">
+      <a href="#plus" data-i18n="nav.plus">Why</a>
       <a href="#features" data-i18n="nav.features">Features</a>
       <a href="#playground" data-i18n="nav.playground">Playground</a>
       <a href="#themes" data-i18n="nav.themes">Themes</a>
@@ -70,7 +71,7 @@
           <span data-i18n="hero.eyebrow">Tauri · Rust · no front-end frameworks</span>
         </span>
         <h1 class="hero-title">
-          <span data-i18n-html="hero.title"></span>
+          <span class="hero-title-mask"><span data-i18n-html="hero.title"></span></span>
         </h1>
         <p class="hero-sub" data-i18n="hero.sub"></p>
         <div class="hero-actions">
@@ -103,6 +104,95 @@
           <span data-i18n="hero.liveSub">Real interface — 20 themes · Mac chrome · live marketplace</span>
         </figcaption>
       </figure>
+    </section>
+
+    <!-- ═════════ THE "+" — key benefits ticker (subtle, auto-scrolling) ═════════ -->
+    <div class="plus-ticker" aria-hidden="true">
+      <div class="plus-ticker-track" id="plusTicker">
+        <span class="pt-item" data-i18n="plus.1"></span><span class="pt-dot"></span>
+        <span class="pt-item" data-i18n="plus.2"></span><span class="pt-dot"></span>
+        <span class="pt-item" data-i18n="plus.3"></span><span class="pt-dot"></span>
+        <span class="pt-item" data-i18n="plus.4"></span><span class="pt-dot"></span>
+        <span class="pt-item" data-i18n="plus.5"></span><span class="pt-dot"></span>
+        <span class="pt-item" data-i18n="plus.6"></span><span class="pt-dot"></span>
+        <!-- duplicate for seamless loop -->
+        <span class="pt-item" data-i18n="plus.1"></span><span class="pt-dot"></span>
+        <span class="pt-item" data-i18n="plus.2"></span><span class="pt-dot"></span>
+        <span class="pt-item" data-i18n="plus.3"></span><span class="pt-dot"></span>
+        <span class="pt-item" data-i18n="plus.4"></span><span class="pt-dot"></span>
+        <span class="pt-item" data-i18n="plus.5"></span><span class="pt-dot"></span>
+        <span class="pt-item" data-i18n="plus.6"></span><span class="pt-dot"></span>
+      </div>
+    </div>
+
+    <!-- ═════════ WHY / THE "+" ═════════ -->
+    <section class="section plus-section" id="plus">
+      <div class="sec-head reveal">
+        <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="plus.eyebrow">Why Uni-Hub</span></span>
+        <h2 class="sec-title" data-i18n-html="plus.title"></h2>
+        <p class="sec-sub" data-i18n="plus.sub"></p>
+      </div>
+
+      <div class="plus-grid">
+        <article class="plus-lead reveal" data-magnetic>
+          <div class="plus-lead-core">
+            <span class="plus-num" aria-hidden="true">+</span>
+            <span class="plus-eyebrow" data-i18n="plus.lead.k">One file</span>
+            <h3 data-i18n="plus.lead.t">Self-contained executable</h3>
+            <p data-i18n="plus.lead.d"></p>
+            <ul class="plus-lead-facts" aria-hidden="true">
+              <li data-i18n="plus.lead.f1"></li>
+              <li data-i18n="plus.lead.f2"></li>
+              <li data-i18n="plus.lead.f3"></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="plus-card reveal" data-magnetic>
+          <div class="plus-card-core">
+            <span class="plus-plus" aria-hidden="true">+</span>
+            <span class="plus-eyebrow" data-i18n="plus.mkt.k">Marketplace</span>
+            <h3 data-i18n="plus.mkt.t">Live, OS-aware registry</h3>
+            <p data-i18n="plus.mkt.d"></p>
+          </div>
+        </article>
+
+        <article class="plus-card reveal" data-magnetic>
+          <div class="plus-card-core">
+            <span class="plus-plus" aria-hidden="true">+</span>
+            <span class="plus-eyebrow" data-i18n="plus.themes.k">Themes</span>
+            <h3 data-i18n="plus.themes.t">20 premium palettes</h3>
+            <p data-i18n="plus.themes.d"></p>
+          </div>
+        </article>
+
+        <article class="plus-card reveal" data-magnetic>
+          <div class="plus-card-core">
+            <span class="plus-plus" aria-hidden="true">+</span>
+            <span class="plus-eyebrow" data-i18n="plus.icons.k">Icons</span>
+            <h3 data-i18n="plus.icons.t">8 packs + your own</h3>
+            <p data-i18n="plus.icons.d"></p>
+          </div>
+        </article>
+
+        <article class="plus-card reveal" data-magnetic>
+          <div class="plus-card-core">
+            <span class="plus-plus" aria-hidden="true">+</span>
+            <span class="plus-eyebrow" data-i18n="plus.chrome.k">Chrome</span>
+            <h3 data-i18n="plus.chrome.t">Mac-style window</h3>
+            <p data-i18n="plus.chrome.d"></p>
+          </div>
+        </article>
+
+        <article class="plus-card plus-card-wide reveal" data-magnetic>
+          <div class="plus-card-core">
+            <span class="plus-plus" aria-hidden="true">+</span>
+            <span class="plus-eyebrow" data-i18n="plus.import.k">Import</span>
+            <h3 data-i18n="plus.import.t">Your fonts, icons & backgrounds</h3>
+            <p data-i18n="plus.import.d"></p>
+          </div>
+        </article>
+      </div>
     </section>
 
     <!-- ═════════ FEATURES (asymmetrical bento) ═════════ -->
