@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261218b" />
+  <link rel="stylesheet" href="styles.css?v=20261218c" />
 </head>
 <body>
 
@@ -190,6 +190,136 @@
             <span class="plus-eyebrow" data-i18n="plus.import.k">Customize</span>
             <h3 data-i18n="plus.import.t">Your fonts, icons &amp; backgrounds</h3>
             <p data-i18n="plus.import.d"></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ═════════ ARCHITECTURE — "all-in-one, each plugin its own world" ═════════ -->
+    <section class="section arch-section" id="arch">
+      <div class="sec-head reveal">
+        <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="arch.eyebrow">How it works</span></span>
+        <h2 class="sec-title" data-i18n-html="arch.title"></h2>
+        <p class="sec-sub" data-i18n="arch.sub"></p>
+      </div>
+      <div class="arch-flow reveal">
+        <div class="arch-node">
+          <span class="arch-node-k" data-i18n="arch.s1.k">One native exe</span>
+          <h3 data-i18n="arch.s1.t">A single self-contained .exe</h3>
+          <p data-i18n="arch.s1.d"></p>
+        </div>
+        <div class="arch-connector" aria-hidden="true"></div>
+        <div class="arch-node arch-node-iso">
+          <span class="arch-node-k" data-i18n="arch.s2.k">Isolated plugins</span>
+          <h3 data-i18n="arch.s2.t">Each plugin = separate infra</h3>
+          <p data-i18n="arch.s2.d"></p>
+        </div>
+        <div class="arch-connector" aria-hidden="true"></div>
+        <div class="arch-node">
+          <span class="arch-node-k" data-i18n="arch.s3.k">Unified window</span>
+          <h3 data-i18n="arch.s3.t">…that share one window</h3>
+          <p data-i18n="arch.s3.d"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ WORKED EXAMPLE — Search Work, end to end ═════════ -->
+    <section class="section ex-section" id="example">
+      <div class="sec-head reveal">
+        <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="ex.eyebrow">A worked example</span></span>
+        <h2 class="sec-title" data-i18n-html="ex.title"></h2>
+        <p class="sec-sub" data-i18n="ex.sub"></p>
+      </div>
+
+      <div class="ex-plugin reveal">
+        <div class="ex-plugin-badge"><span data-i18n="ex.plugin.k">The plugin</span></div>
+        <h3 data-i18n="ex.plugin.t">What Search Work actually does</h3>
+        <p data-i18n="ex.plugin.d"></p>
+      </div>
+
+      <div class="ex-steps">
+        <article class="ex-step reveal" data-magnetic>
+          <div class="ex-step-core">
+            <span class="ex-step-num">1</span>
+            <span class="ex-step-k" data-i18n="ex.step1.k">Install</span>
+            <h4 data-i18n="ex.step1.t">One click in the marketplace</h4>
+            <p data-i18n="ex.step1.d"></p>
+          </div>
+        </article>
+        <article class="ex-step reveal" data-magnetic>
+          <div class="ex-step-core">
+            <span class="ex-step-num">2</span>
+            <span class="ex-step-k" data-i18n="ex.step2.k">Boot</span>
+            <h4 data-i18n="ex.step2.t">Its own process + port</h4>
+            <p data-i18n="ex.step2.d"></p>
+          </div>
+        </article>
+        <article class="ex-step reveal" data-magnetic>
+          <div class="ex-step-core">
+            <span class="ex-step-num">3</span>
+            <span class="ex-step-k" data-i18n="ex.step3.k">Isolate</span>
+            <h4 data-i18n="ex.step3.t">Its own data, encrypted</h4>
+            <p data-i18n="ex.step3.d"></p>
+          </div>
+        </article>
+        <article class="ex-step reveal" data-magnetic>
+          <div class="ex-step-core">
+            <span class="ex-step-num">4</span>
+            <span class="ex-step-k" data-i18n="ex.step4.k">Extend</span>
+            <h4 data-i18n="ex.step4.t">Drop-in, fully replaceable</h4>
+            <p data-i18n="ex.step4.d"></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ═════════ TECHNICAL COMPOSITION ═════════ -->
+    <section class="section tech-section" id="tech">
+      <div class="sec-head reveal">
+        <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="tech.eyebrow">Technical composition</span></span>
+        <h2 class="sec-title" data-i18n-html="tech.title"></h2>
+        <p class="sec-sub" data-i18n="tech.sub"></p>
+      </div>
+      <div class="tech-grid">
+        <article class="tech-cell reveal" data-magnetic>
+          <div class="tech-cell-core">
+            <span class="tech-cell-k" data-i18n="tech.core.k">Core</span>
+            <h4 data-i18n="tech.core.t">Tauri 2 + Rust</h4>
+            <p data-i18n="tech.core.d"></p>
+          </div>
+        </article>
+        <article class="tech-cell reveal" data-magnetic>
+          <div class="tech-cell-core">
+            <span class="tech-cell-k" data-i18n="tech.plugin.k">Plugin model</span>
+            <h4 data-i18n="tech.plugin.t">manifest.json + process</h4>
+            <p data-i18n="tech.plugin.d"></p>
+          </div>
+        </article>
+        <article class="tech-cell reveal" data-magnetic>
+          <div class="tech-cell-core">
+            <span class="tech-cell-k" data-i18n="tech.isolation.k">Isolation</span>
+            <h4 data-i18n="tech.isolation.t">Per-plugin loopback + token</h4>
+            <p data-i18n="tech.isolation.d"></p>
+          </div>
+        </article>
+        <article class="tech-cell reveal" data-magnetic>
+          <div class="tech-cell-core">
+            <span class="tech-cell-k" data-i18n="tech.data.k">Data</span>
+            <h4 data-i18n="tech.data.t">SQLite, AES-256 at rest</h4>
+            <p data-i18n="tech.data.d"></p>
+          </div>
+        </article>
+        <article class="tech-cell reveal" data-magnetic>
+          <div class="tech-cell-core">
+            <span class="tech-cell-k" data-i18n="tech.automation.k">Automation</span>
+            <h4 data-i18n="tech.automation.t">Playwright headless</h4>
+            <p data-i18n="tech.automation.d"></p>
+          </div>
+        </article>
+        <article class="tech-cell tech-cell-code reveal" data-magnetic>
+          <div class="tech-cell-core">
+            <pre class="tech-code"><code data-i18n-html="tech.manifest.code"></code></pre>
+            <p class="tech-code-note" data-i18n="tech.manifest.note"></p>
           </div>
         </article>
       </div>
@@ -612,7 +742,7 @@ cargo tauri build
     </div>
   </footer>
 
-  <script src="i18n.js?v=20261218b"></script>
-  <script src="main.js?v=20261218b"></script>
+  <script src="i18n.js?v=20261218c"></script>
+  <script src="main.js?v=20261218c"></script>
 </body>
 </html>
