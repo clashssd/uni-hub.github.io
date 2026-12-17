@@ -56,7 +56,7 @@ print("Generating self-hosted SVG badges ->", OUT)
 # ── Hero row 1: tech stack ──
 badge("Tauri",   "2.x",   C["violet"], "tauri")
 badge("Rust",    "2021",  C["red"],   "rust")
-badge("Platforms", "Win · Lin · Mac", C["green"], "platforms")
+badge("Platform",  "Windows x64", C["green"], "platforms")
 
 # ── Hero row 2: links ──
 badge("Site",    "Live",    C["cyan"],   "site")
