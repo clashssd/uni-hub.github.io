@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261218c" />
+  <link rel="stylesheet" href="styles.css?v=20261218d" />
 </head>
 <body>
 
@@ -392,123 +392,106 @@
     <!-- ═════════ PLAYGROUND (interactive demo) ═════════ -->
     <section class="section" id="playground">
       <div class="sec-head reveal">
-        <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="play.eyebrow">Try it live</span></span>
-        <h2 class="sec-title" data-i18n-html="play.title"></h2>
-        <p class="sec-sub" data-i18n="play.sub"></p>
+        <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="demo.eyebrow">Watch it work</span></span>
+        <h2 class="sec-title" data-i18n-html="demo.title"></h2>
+        <p class="sec-sub" data-i18n="demo.sub"></p>
       </div>
 
-      <div class="playground reveal" id="playgroundBox">
-        <!-- ═══ LEFT: the app itself (faithful mini mock of the real UI) ═══ -->
-        <div class="pg-app" id="pgApp" data-theme="oled" data-bg="none">
-          <div class="pg-bg-layer" aria-hidden="true"></div>
+      <!-- ═══ LIVE DEMO: a real plugin (Search Work) running in its own isolated panel ═══ -->
+      <div class="live-demo reveal" id="liveDemo">
 
-          <!-- Mac-style title bar: logo+title on the left (drag zone), traffic lights on the RIGHT -->
-          <div class="pg-titlebar">
-            <div class="pg-titlebar-left">
-              <img src="assets/logo.png" alt="" class="pg-titlebar-logo" width="18" height="18" />
-              <span class="pg-titlebar-title">Uni-Hub</span>
+        <!-- LEFT — the hub shell: one native window, a plugin docked into it -->
+        <div class="ld-shell">
+          <div class="ld-titlebar">
+            <div class="ld-titlebar-left">
+              <img src="assets/logo.png" alt="" class="ld-logo" width="18" height="18" />
+              <span class="ld-title">Uni-Hub</span>
             </div>
-            <div class="pg-lights" aria-hidden="true"><i class="l-red"></i><i class="l-yel"></i><i class="l-grn"></i></div>
+            <div class="ld-lights" aria-hidden="true"><i class="l-red"></i><i class="l-yel"></i><i class="l-grn"></i></div>
           </div>
-
-          <div class="pg-body">
-            <!-- Slim icon rail (far left) — matches the real app's rail -->
-            <aside class="pg-rail">
-              <button class="pg-rail-item is-active" data-pane="home" title="Home"><span class="pg-ic-svg" data-railic="home"></span></button>
-              <button class="pg-rail-item" data-pane="settings" title="Settings"><span class="pg-ic-svg" data-railic="gear"></span></button>
-              <button class="pg-rail-item pg-rail-help" data-pane="help" title="Help"><span class="pg-ic-svg" data-railic="help"></span></button>
-            </aside>
-
-            <!-- Context panel (search + list) -->
-            <div class="pg-ctx">
-              <div class="pg-ctx-head">
-                <span class="pg-ctx-title" id="pgCtxTitle">Home</span>
-                <span class="pg-ctx-add" aria-hidden="true">+</span>
+          <div class="ld-rail">
+            <button class="ld-rail-item is-active" title="Home"><span data-ldic="home"></span></button>
+            <button class="ld-rail-item" title="Search Work"><span data-ldic="briefcase"></span></button>
+            <button class="ld-rail-item" title="System"><span data-ldic="cpu"></span></button>
+          </div>
+          <div class="ld-stage">
+            <!-- This is the Search Work plugin's OWN panel, docked into the hub.
+                 It talks to the hub only over 127.0.0.1:<port> + token. -->
+            <div class="ld-panel" id="ldSw">
+              <div class="ld-panel-top">
+                <span class="ld-pname" data-i18n="demo.plugin">Search&nbsp;Work</span>
+                <span class="ld-pbadge" id="ldPort" title="loopback only">127.0.0.1:— · tok —</span>
+                <span class="ld-live"><i class="ld-pulse"></i><span data-i18n="demo.live">LIVE</span></span>
               </div>
-              <div class="pg-search">
-                <span class="pg-ic-svg pg-search-ic" data-railic="search"></span>
-                <span data-i18n="play.search">Search plugins…</span>
-              </div>
-              <div class="pg-ctx-list" id="pgCtxList">
-                <div class="pg-ctx-empty" id="pgCtxEmpty" data-i18n="play.empty2">No plugins installed yet</div>
-              </div>
-            </div>
-
-            <!-- Main content (plugin panels) -->
-            <main class="pg-main" id="pgMain">
-              <div class="pg-main-top">
-                <span class="pg-main-title" id="pgMainTitle">Home</span>
-                <button class="pg-main-refresh"><span class="pg-ic-svg" data-railic="refresh"></span></button>
-              </div>
-              <div class="pg-canvas" id="pgCanvas">
-                <div class="pg-empty" id="pgEmpty">
-                  <div class="pg-hub-head">
-                    <span class="pg-empty-ic" data-railic="grid"></span>
-                    <div><b data-i18n="play.empty">No plugins running yet</b><i data-i18n="play.emptySub">Pick one on the right — its panel appears live here</i></div>
+              <div class="ld-body">
+                <!-- job feed: ticks, a new match slides in every few seconds -->
+                <div class="ld-block ld-jobs">
+                  <div class="ld-block-head">
+                    <span class="ld-eyebrow" data-i18n="demo.jobs">Open roles matched</span>
+                    <span class="ld-block-count" id="ldJobCount">0</span>
                   </div>
-                  <div class="pg-hub-grid">
-                    <button class="pg-hub-tile" data-hub="weather"><span class="pp-ic" data-ic="sun"></span><b>Weather</b><i data-i18n="play.hWeather">temp · humidity</i></button>
-                    <button class="pg-hub-tile" data-hub="sysinfo"><span class="pp-ic" data-ic="cpu"></span><b>System Info</b><i data-i18n="play.hSys">cpu · ram · uptime</i></button>
-                  </div>
+                  <ul class="ld-joblist" id="ldJobList"></ul>
                 </div>
-                <div class="pg-panel" id="pgPanel" hidden></div>
+
+                <!-- resume match score: animates up as the "AI" reads your resume -->
+                <div class="ld-block ld-score">
+                  <div class="ld-block-head">
+                    <span class="ld-eyebrow" data-i18n="demo.score">Resume match</span>
+                    <span class="ld-score-val" id="ldScoreVal">—</span>
+                  </div>
+                  <div class="ld-score-track"><i class="ld-score-fill" id="ldScoreFill"></i></div>
+                  <span class="ld-score-note" data-i18n="demo.scoreNote">AI scoring your resume against live postings</span>
+                </div>
+
+                <!-- cookie vault: encrypted-at-rest status ticks through accounts -->
+                <div class="ld-block ld-vault">
+                  <div class="ld-block-head">
+                    <span class="ld-eyebrow" data-i18n="demo.vault">Cookie vault</span>
+                    <span class="ld-vault-lock" id="ldVaultLock"></span>
+                  </div>
+                  <div class="ld-vault-rows" id="ldVaultRows"></div>
+                </div>
+
+                <!-- automation: a headless-Chromium pipeline pulse -->
+                <div class="ld-block ld-auto">
+                  <div class="ld-block-head">
+                    <span class="ld-eyebrow" data-i18n="demo.auto">Automation</span>
+                    <span class="ld-auto-state" id="ldAutoState"></span>
+                  </div>
+                  <div class="ld-pipeline" id="ldPipeline"></div>
+                  <span class="ld-auto-note" data-i18n="demo.autoNote">Playwright Chromium · no API keys · runs headless</span>
+                </div>
               </div>
-            </main>
-          </div>
-        </div>
-
-        <!-- ═══ RIGHT: controls that drive the app ═══ -->
-        <div class="pg-controls">
-          <div class="pg-group">
-            <span class="pg-label" data-i18n="play.theme">Theme</span>
-            <div class="pg-themes" id="pgThemes">
-              <button class="pg-swatch is-active" data-theme="oled" style="--sw:#0a0a0b;--ac:#e94560" aria-label="OLED"></button>
-              <button class="pg-swatch" data-theme="indigo" style="--sw:#0d1117;--ac:#5865f2" aria-label="Indigo"></button>
-              <button class="pg-swatch" data-theme="cyan" style="--sw:#0b0f1a;--ac:#22d3ee" aria-label="Cyan"></button>
-              <button class="pg-swatch" data-theme="violet" style="--sw:#141018;--ac:#8b5cf6" aria-label="Violet"></button>
-              <button class="pg-swatch" data-theme="ember" style="--sw:#0a0a0b;--ac:#f97316" aria-label="Ember"></button>
-            </div>
-          </div>
-
-          <div class="pg-group">
-            <span class="pg-label" data-i18n="play.icon">Icon pack</span>
-            <div class="pg-icons" id="pgIcons">
-              <button class="pg-icon is-active" data-icon="kubai"><span class="pg-ic-svg" data-ic="kubai"></span><em>Kubai</em></button>
-              <button class="pg-icon" data-icon="lucide"><span class="pg-ic-svg" data-ic="lucide"></span><em>Lucide</em></button>
-              <button class="pg-icon" data-icon="phosphor"><span class="pg-ic-svg" data-ic="phosphor"></span><em>Phosphor</em></button>
-              <button class="pg-icon" data-icon="tabler"><span class="pg-ic-svg" data-ic="tabler"></span><em>Tabler</em></button>
-            </div>
-          </div>
-
-          <div class="pg-group">
-            <span class="pg-label" data-i18n="play.bg">Background</span>
-            <div class="pg-bgrow">
-              <button class="pg-bg is-active" data-bg="none">—</button>
-              <button class="pg-bg" data-bg="gradient">◐</button>
-              <button class="pg-bg" data-bg="radial">●</button>
-            </div>
-            <div class="pg-op">
-              <input type="range" id="pgOpacity" min="10" max="100" value="45" aria-label="Background opacity" />
-              <span id="pgOpVal">45%</span>
-            </div>
-          </div>
-
-          <div class="pg-group">
-            <span class="pg-label" data-i18n="play.plugins">Install a plugin</span>
-            <div class="pg-plugins" id="pgPlugins">
-              <button class="pg-plugin" data-plugin="weather">
-                <span class="pp-ic" data-ic="sun"></span>
-                <span class="pp-txt"><b>Weather</b><i data-i18n="play.pWeather">Live temperature + humidity</i></span>
-                <span class="pp-state" aria-hidden="true"></span>
-              </button>
-              <button class="pg-plugin" data-plugin="sysinfo">
-                <span class="pp-ic" data-ic="cpu"></span>
-                <span class="pp-txt"><b>System Info</b><i data-i18n="play.pSys">CPU · RAM · uptime</i></span>
-                <span class="pp-state" aria-hidden="true"></span>
-              </button>
             </div>
           </div>
         </div>
+
+        <!-- RIGHT — what makes this a separate infra (the thesis, made visible) -->
+        <aside class="ld-why">
+          <div class="ld-why-card" data-magnetic>
+            <div class="ld-why-core">
+              <span class="ld-why-ic" data-ldic="port"></span>
+              <b data-i18n="demo.why1.t">Own port + token</b>
+              <p data-i18n="demo.why1.d"></p>
+            </div>
+          </div>
+          <div class="ld-why-card" data-magnetic>
+            <div class="ld-why-core">
+              <span class="ld-why-ic" data-ldic="db"></span>
+              <b data-i18n="demo.why2.t">Own encrypted vault</b>
+              <p data-i18n="demo.why2.d"></p>
+            </div>
+          </div>
+          <div class="ld-why-card" data-magnetic>
+            <div class="ld-why-core">
+              <span class="ld-why-ic" data-ldic="iso"></span>
+              <b data-i18n="demo.why3.t">Isolated process</b>
+              <p data-i18n="demo.why3.d"></p>
+            </div>
+          </div>
+          <p class="ld-why-foot" data-i18n="demo.whyFoot"></p>
+        </aside>
+
       </div>
     </section>
 
@@ -742,7 +725,7 @@ cargo tauri build
     </div>
   </footer>
 
-  <script src="i18n.js?v=20261218c"></script>
-  <script src="main.js?v=20261218c"></script>
+  <script src="i18n.js?v=20261218d"></script>
+  <script src="main.js?v=20261218d"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@ const I18N = {
   en: {
     "nav.plus": "Why",
     "nav.features": "Features",
-    "nav.playground": "Playground",
+    "nav.playground": "Watch it work",
     "nav.themes": "Themes",
     "nav.marketplace": "Marketplace",
     "nav.build": "Build",
@@ -153,6 +153,32 @@ const I18N = {
     "play.sUp": "Uptime",
     "play.sSys": "System · Demo",
 
+    "demo.eyebrow": "Watch it work",
+    "demo.title": "One plugin, live.<br />Its own infrastructure.",
+    "demo.sub": "This is a real, running mini-Search Work docked in a native panel: its own loopback port and token, its own encrypted cookie vault, its own isolated process, its own headless-Chromium automation. It ticks on its own, and deleting it leaves the rest of the hub untouched — that's the whole point of the model.",
+    "demo.plugin": "Search Work",
+    "demo.live": "LIVE",
+    "demo.jobs": "Open roles matched",
+    "demo.score": "Resume match",
+    "demo.scoreNote": "auto-ranked against your active briefs",
+    "demo.vault": "Cookie vault",
+    "demo.vaultLocked": "AES-256 · encrypted at rest",
+    "demo.auto": "Automation",
+    "demo.autoNote": "headless Chromium · no API keys, no scrapers",
+    "demo.why1.t": "Own port + token",
+    "demo.why1.d": "The backend binds a unique loopback port and issues a random token. Nothing is exposed to the network; the UI and hub authenticate against it.",
+    "demo.why2.t": "Own encrypted vault",
+    "demo.why2.d": "Credentials and cookies live in SQLite files inside the plugin's own folder, sealed with a hub-managed key. Other plugins can't see them — or delete them.",
+    "demo.why3.t": "Isolated process",
+    "demo.why3.d": "Each plugin is its own process with its own working directory. It can't touch the rest of the hub, and if it dies the others keep running.",
+    "demo.whyFoot": "One window. Every plugin a self-contained world.",
+    "demo.step1": "Scraping",
+    "demo.step2": "Ranking",
+    "demo.step3": "Applying",
+    "demo.step4": "Reporting",
+    "demo.stateIdle": "Idle",
+    "demo.stateRun": "Running",
+
     "road.eyebrow": "Roadmap",
     "road.title": "Where this<br />is heading.",
     "road.sub": "Three phases, no vapor. v0.1.2 is shipped; the rest is the plan.",
@@ -234,7 +260,7 @@ const I18N = {
   ru: {
     "nav.plus": "Зачем",
     "nav.features": "Возможности",
-    "nav.playground": "Песочница",
+    "nav.playground": "Смотри, как работает",
     "nav.themes": "Темы",
     "nav.marketplace": "Маркетплейс",
     "nav.build": "Сборка",
@@ -380,6 +406,32 @@ const I18N = {
     "play.sUp": "Аптайм",
     "play.sSys": "Система · Демо",
 
+    "demo.eyebrow": "Смотри, как работает",
+    "demo.title": "Один плагин, вживую.<br />Своя инфраструктура.",
+    "demo.sub": "Перед вами настоящий мини-Search Work, докинутый в нативную панель: собственный loopback-порт и токен, собственный зашифрованный vault куков, собственный изолированный процесс, собственная headless-Chromium автоматизация. Он тикает сам по себе, а удалить его можно, не трогая остальной хаб — в этом и есть вся суть модели.",
+    "demo.plugin": "Search Work",
+    "demo.live": "В ЖИВОЙ",
+    "demo.jobs": "Совпавшие открытые позиции",
+    "demo.score": "Совпадение резюме",
+    "demo.scoreNote": "автоматически ранжируется под ваши активные брифы",
+    "demo.vault": "Vault куков",
+    "demo.vaultLocked": "AES-256 · шифруется на диске",
+    "demo.auto": "Автоматизация",
+    "demo.autoNote": "headless Chromium · без API-ключей, без скраперов",
+    "demo.why1.t": "Свой порт + токен",
+    "demo.why1.d": "Бекенд bindит уникальный loopback-порт и выдаёт случайный токен. Ничего не висит в сети; UI и хаб авторизуются через него.",
+    "demo.why2.t": "Свой зашифрованный vault",
+    "demo.why2.d": "Креды и куки лежат в SQLite-файлах в папке плагина и запечатаны ключом, которым управляет хаб. Другие плагины их не видят — и не удаляют.",
+    "demo.why3.t": "Изолированный процесс",
+    "demo.why3.d": "Каждый плагин — свой процесс со своей рабочей директорией. Он не трогает остальной хаб, и если упадёт — другие продолжают работать.",
+    "demo.whyFoot": "Одно окно. Каждый плагин — самостоятельный мир.",
+    "demo.step1": "Скрэпинг",
+    "demo.step2": "Ранжирование",
+    "demo.step3": "Отклик",
+    "demo.step4": "Отчёт",
+    "demo.stateIdle": "Ожидание",
+    "demo.stateRun": "В работе",
+
     "road.eyebrow": "Дорожная карта",
     "road.title": "Куда это<br />движется.",
     "road.sub": "Три фазы, без пустых обещаний. v0.1.2 уже вышел; остальное — план.",
@@ -465,6 +517,11 @@ function t(key) {
   return (I18N[LANG] && I18N[LANG][key]) ?? I18N.en[key] ?? key;
 }
 
+// Expose the translator globally so other scripts (e.g. the live demo)
+// can look up keys at runtime without duplicating the I18N table.
+window.i18nT = t;
+window.i18nGetLang = () => LANG;
+
 // Apply every translatable node for the current language.
 function applyI18n() {
   document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -487,8 +544,8 @@ function setLang(l) {
     ?.setAttribute("data-i18n", LANG === "en" ? "nav.langBtn" : "nav.langBtn");
   document.querySelectorAll("#langToggle [data-i18n='nav.langBtn']")
     .forEach((el) => (el.textContent = LANG === "en" ? "RU" : "EN"));
-  // Re-render the live playground panels (they hold localized labels).
-  if (window.renderPlaygroundPanels) window.renderPlaygroundPanels();
+  // Re-render the live demo panels (they hold localized labels).
+  if (window.renderLiveDemo) window.renderLiveDemo();
 }
 
 // The i18n script is placed at the end of <body>, so DOMContentLoaded may
