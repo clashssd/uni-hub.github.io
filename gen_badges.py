@@ -60,7 +60,7 @@ badge("Platforms", "Win · Lin · Mac", C["green"], "platforms")
 
 # ── Hero row 2: links ──
 badge("Site",    "Live",    C["cyan"],   "site")
-badge("Release", "v0.1.1",  C["red"],    "release")
+badge("Release", "v0.1.2",  C["red"],    "release")
 badge("Discord", "clushssd", C["blue"],   "discord")
 
 # ── Featured stat chips ──
@@ -71,7 +71,7 @@ badge("Chrome",    "Mac",   C["violet"], "chrome")
 
 # ── CTA row ──
 badge("View Site",  "Go",    C["cyan"],   "cta_site")
-badge("Download",   "v0.1.1", C["red"],  "cta_download")
+badge("Download",   "v0.1.2", C["red"],  "cta_download")
 
 # ── Repos table ──
 badge("uni-hub",        "Hub",      C["dark"], "repo_hub")
