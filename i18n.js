@@ -70,8 +70,8 @@ const I18N = {
 
     "road.eyebrow": "Roadmap",
     "road.title": "Where this<br />is heading.",
-    "road.sub": "Three phases, no vapor. v0.1.1 is shipped; the rest is the plan.",
-    "road.v1": "v0.1.1",
+    "road.sub": "Three phases, no vapor. v0.1.2 is shipped; the rest is the plan.",
+    "road.v1": "v0.1.2",
     "road.v2": "v0.2",
     "road.v3": "v1.0",
     "road.t1": "Shipping core",
@@ -114,7 +114,7 @@ const I18N = {
     "cta.eyebrow": "Get Uni-Hub",
     "cta.title": "Grab the build.",
     "cta.sub": "One optimized executable. No installer, no telemetry, no front-end build.",
-    "cta.download": "Download v0.1.1",
+    "cta.download": "Download v0.1.2",
     "cta.source": "Source",
 
     "footer.github": "GitHub",
@@ -190,8 +190,8 @@ const I18N = {
 
     "road.eyebrow": "Дорожная карта",
     "road.title": "Куда это<br />движется.",
-    "road.sub": "Три фазы, без пустых обещаний. v0.1.1 уже вышел; остальное — план.",
-    "road.v1": "v0.1.1",
+    "road.sub": "Три фазы, без пустых обещаний. v0.1.2 уже вышел; остальное — план.",
+    "road.v1": "v0.1.2",
     "road.v2": "v0.2",
     "road.v3": "v1.0",
     "road.t1": "Ядро в продакшене",
@@ -234,7 +234,7 @@ const I18N = {
     "cta.eyebrow": "Скачать Uni-Hub",
     "cta.title": "Возьми сборку.",
     "cta.sub": "Один оптимизированный exe. Без инсталлятора, без телеметрии, без front-end сборки.",
-    "cta.download": "Скачать v0.1.1",
+    "cta.download": "Скачать v0.1.2",
     "cta.source": "Исходники",
 
     "footer.github": "GitHub",
