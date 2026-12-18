@@ -300,20 +300,22 @@
 
   /* ---------- theme engine ---------- */
   var THEMES = {
-    oled:   { a: '#e94560', rgb: '233 69 96',   a2: '#22d3ee', rgb2: '34 211 238',  key: 'themes.t.oled' },
-    indigo: { a: '#7d8bff', rgb: '125 139 255', a2: '#38bdf8', rgb2: '56 189 248',  key: 'themes.t.indigo' },
-    cyan:   { a: '#22d3ee', rgb: '34 211 238',  a2: '#818cf8', rgb2: '129 140 248', key: 'themes.t.cyan' },
-    mint:   { a: '#34d399', rgb: '52 211 153',  a2: '#5eead4', rgb2: '94 234 212',  key: 'themes.t.mint' },
-    violet: { a: '#a78bfa', rgb: '167 139 250', a2: '#f0abfc', rgb2: '240 171 252', key: 'themes.t.violet' },
-    ember:  { a: '#fb923c', rgb: '251 146 60',  a2: '#facc15', rgb2: '250 204 21',  key: 'themes.t.ember' },
-    rose:   { a: '#f472b6', rgb: '244 114 182', a2: '#fb923c', rgb2: '251 146 60',  key: 'themes.t.rose' },
-    aqua:   { a: '#2dd4bf', rgb: '45 212 191',  a2: '#60a5fa', rgb2: '96 165 250',  key: 'themes.t.aqua' }
+    midnight:  { a: '#e94560', rgb: '233 69 96',   a2: '#22d3ee', rgb2: '34 211 238',  key: 'themes.t.midnight' },
+    aurora:    { a: '#a78bfa', rgb: '167 139 250',  a2: '#818cf8', rgb2: '129 140 248', key: 'themes.t.aurora' },
+    ocean:     { a: '#38bdf8', rgb: '56 189 248',   a2: '#22d3ee', rgb2: '34 211 238',  key: 'themes.t.ocean' },
+    terminal:  { a: '#22c55e', rgb: '34 197 94',    a2: '#a3e635', rgb2: '163 230 53',  key: 'themes.t.terminal' },
+    paper:     { a: '#b45309', rgb: '180 83 9',     a2: '#78716c', rgb2: '120 113 108', key: 'themes.t.paper' },
+    cyberpunk: { a: '#00ff88', rgb: '0 255 136',    a2: '#ff71ce', rgb2: '255 113 206', key: 'themes.t.cyberpunk' },
+    vaporwave: { a: '#ff71ce', rgb: '255 113 206',  a2: '#00ff88', rgb2: '0 255 136',   key: 'themes.t.vaporwave' },
+    noir:      { a: '#ffffff', rgb: '255 255 255',  a2: '#71717a', rgb2: '113 113 122', key: 'themes.t.noir' },
+    ice:       { a: '#7dd3fc', rgb: '125 211 252',  a2: '#e0f2fe', rgb2: '224 242 254', key: 'themes.t.ice' },
+    blood:     { a: '#dc2626', rgb: '220 38 38',    a2: '#f59e0b', rgb2: '245 158 11',  key: 'themes.t.blood' }
   };
-  var currentTheme = 'oled';
+  var currentTheme = 'midnight';
 
   function setTheme(name, opts) {
     opts = opts || {};
-    if (!THEMES[name]) name = 'oled';
+    if (!THEMES[name]) name = 'midnight';
     var th = THEMES[name];
     var changed = currentTheme !== name;
     currentTheme = name;
@@ -346,7 +348,7 @@
   (function initThemes() {
     var saved = null;
     try { saved = localStorage.getItem('unihub.theme'); } catch (e) {}
-    setTheme(saved && THEMES[saved] ? saved : 'oled', { persist: false });
+    setTheme(saved && THEMES[saved] ? saved : 'midnight', { persist: false });
     document.addEventListener('click', function (e) {
       var btn = e.target && e.target.closest ? e.target.closest('button[data-theme]') : null;
       if (!btn) return;
@@ -354,7 +356,7 @@
     });
     var reset = $('#themeReset');
     if (reset) reset.addEventListener('click', function () {
-      setTheme('oled', { notify: true });
+      setTheme('midnight', { notify: true });
     });
   })();
 

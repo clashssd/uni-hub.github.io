@@ -62,7 +62,7 @@ badge("Platform",  "Windows x64", C["green"], "platforms")
 badge("Site",    "Live",    C["cyan"],   "site")
 badge("Release", "v0.1.2",  C["red"],    "release")
 badge("YouTube", "@clashssd", C["orange"],"youtube")
-badge("Discord", "clushssd", C["blue"],   "discord")
+badge("Discord", "QP52YnSgR", C["blue"],   "discord")
 
 # ── Featured stat chips ──
 badge("Themes",    "20",    C["teal"],   "themes")
@@ -81,6 +81,6 @@ badge("plugins",        "Registry", C["dark"], "repo_plugins")
 
 # ── Footer ──
 badge("GitHub",  "clashssd", C["dark"], "footer_github")
-badge("Discord", "clushssd", C["blue"], "footer_discord")
+badge("Discord", "QP52YnSgR", C["blue"], "footer_discord")
 
 print(f"\n{23} SVG files written.")
