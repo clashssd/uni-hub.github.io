@@ -315,6 +315,7 @@
     opts = opts || {};
     if (!THEMES[name]) name = 'oled';
     var th = THEMES[name];
+    var changed = currentTheme !== name;
     currentTheme = name;
     var root = document.documentElement;
     root.style.setProperty('--accent', th.a);
@@ -331,10 +332,15 @@
     });
     var now = $('#themeNow');
     if (now) now.textContent = label;
+    var heroNow = $('#heroThemeNow');
+    if (heroNow) heroNow.textContent = label;
     if (opts.persist !== false) {
       try { localStorage.setItem('unihub.theme', name); } catch (e) {}
     }
     if (opts.notify) showToast(t('toast.theme', { name: label }));
+    if (changed && typeof window.CustomEvent === 'function') {
+      document.dispatchEvent(new window.CustomEvent('themechange', { detail: { name: name } }));
+    }
   }
 
   (function initThemes() {
@@ -350,6 +356,407 @@
     if (reset) reset.addEventListener('click', function () {
       setTheme('oled', { notify: true });
     });
+  })();
+
+  /* ---------- interactive ambient background ---------- */
+  (function initAmbientBackground() {
+    var fx = $('#bgFx');
+    var canvas = $('#bgCanvas');
+    if (!fx || !canvas) return;
+    var ctx = null;
+    try { ctx = canvas.getContext('2d'); } catch (e) {}
+    if (!ctx) return;
+
+    var spot = $('#bgSpot');
+    var aurora = $('.bg-aurora', fx);
+    var grid = $('.bg-grid', fx);
+    var TAU = Math.PI * 2;
+    var INK = { r: 228, g: 231, b: 240 };
+    var W = 0, H = 0, DPR = 1, linkDist = 132;
+    var particles = [];
+    var ripples = [];
+    var sparks = [];
+    var accent = { r: 233, g: 69, b: 96 };
+    var accent2 = { r: 34, g: 211, b: 238 };
+    var pointer = { x: 0, y: 0, tx: 0, ty: 0, active: false };
+    var parallax = { x: 0, y: 0 };
+    var scroll = { lastY: window.pageYOffset || 0, vel: 0 };
+    var running = false;
+    var paused = false;
+    var raf = 0;
+    var lastT = 0;
+    var resizeTimer = 0;
+    var lastSpotT = '';
+    var lastGridT = '';
+    var lastAuroraT = '';
+
+    function clamp(v, min, max) { return Math.min(max, Math.max(min, v)); }
+    function rand(min, max) { return min + Math.random() * (max - min); }
+
+    function parseRgb(str, fallback) {
+      if (!str) return fallback;
+      var parts = String(str).trim().split(/\s+/);
+      if (parts.length < 3) return fallback;
+      var r = parseFloat(parts[0]), g = parseFloat(parts[1]), b = parseFloat(parts[2]);
+      if (isNaN(r) || isNaN(g) || isNaN(b)) return fallback;
+      return { r: clamp(r, 0, 255), g: clamp(g, 0, 255), b: clamp(b, 0, 255) };
+    }
+
+    function readPalette() {
+      var cs = window.getComputedStyle(document.documentElement);
+      accent = parseRgb(cs.getPropertyValue('--accent-rgb'), { r: 233, g: 69, b: 96 });
+      accent2 = parseRgb(cs.getPropertyValue('--accent-2-rgb'), { r: 34, g: 211, b: 238 });
+    }
+
+    function rgba(c, a) {
+      if (a < 0) a = 0; else if (a > 1) a = 1;
+      return 'rgba(' + Math.round(c.r) + ',' + Math.round(c.g) + ',' + Math.round(c.b) + ',' + (Math.round(a * 1000) / 1000) + ')';
+    }
+
+    function seedParticle() {
+      var depth = rand(0.45, 1.35);
+      var kindRoll = Math.random();
+      var kind = kindRoll < 0.18 ? 1 : (kindRoll < 0.31 ? 2 : 0);
+      return {
+        x: rand(-24, W + 24),
+        y: rand(-24, H + 24),
+        vx: rand(-8, 8) * depth,
+        vy: rand(-8, 8) * depth,
+        r: rand(0.75, 2.05) * (0.65 + depth * 0.4),
+        depth: depth,
+        kind: kind,
+        phase: rand(0, TAU),
+        speed: rand(0.5, 1.6),
+        kx: 0, ky: 0, px: 0, py: 0
+      };
+    }
+
+    function targetCount() {
+      return Math.round(clamp((W * H) / 16500, 26, 92));
+    }
+
+    function updateTransforms(dt) {
+      var tx = pointer.active ? (pointer.x / W - 0.5) * 2 : 0;
+      var ty = pointer.active ? (pointer.y / H - 0.5) * 2 : 0;
+      var ease = 1 - Math.exp(-4.5 * dt);
+      parallax.x += (tx - parallax.x) * ease;
+      parallax.y += (ty - parallax.y) * ease;
+
+      if (spot) {
+        var spotT = 'translate3d(' + pointer.x.toFixed(1) + 'px,' + pointer.y.toFixed(1) + 'px,0)';
+        if (spotT !== lastSpotT) { spot.style.transform = spotT; lastSpotT = spotT; }
+      }
+      if (grid) {
+        var gridX = -parallax.x * 18;
+        var gridY = -parallax.y * 14 - ((scroll.lastY * 0.06) % 72);
+        var gridKey = gridX.toFixed(2) + '|' + gridY.toFixed(2);
+        if (gridKey !== lastGridT) {
+          grid.style.setProperty('--gx', gridX.toFixed(2) + 'px');
+          grid.style.setProperty('--gy', gridY.toFixed(2) + 'px');
+          lastGridT = gridKey;
+        }
+      }
+      if (aurora) {
+        var auroraT = 'translate3d(' + (-parallax.x * 24).toFixed(2) + 'px,' + (-parallax.y * 18 - scroll.lastY * 0.015).toFixed(2) + 'px,0)';
+        if (auroraT !== lastAuroraT) { aurora.style.transform = auroraT; lastAuroraT = auroraT; }
+      }
+    }
+
+    function update(dt) {
+      var i, p, s;
+      if (pointer.active) {
+        var follow = 1 - Math.exp(-14 * dt);
+        pointer.x += (pointer.tx - pointer.x) * follow;
+        pointer.y += (pointer.ty - pointer.y) * follow;
+      }
+      updateTransforms(dt);
+      scroll.vel *= Math.exp(-4.2 * dt);
+      var half = 26;
+      var kickDecay = Math.exp(-2.2 * dt);
+      for (i = 0; i < particles.length; i++) {
+        p = particles[i];
+        p.kx *= kickDecay;
+        p.ky *= kickDecay;
+        p.x += (p.vx + p.kx) * dt;
+        p.y += (p.vy + p.ky + scroll.vel * p.depth * 0.3) * dt;
+        if (p.x < -half) p.x += W + half * 2; else if (p.x > W + half) p.x -= W + half * 2;
+        if (p.y < -half) p.y += H + half * 2; else if (p.y > H + half) p.y -= H + half * 2;
+      }
+      for (i = ripples.length - 1; i >= 0; i--) {
+        ripples[i].age += dt;
+        if (ripples[i].age >= ripples[i].dur) ripples.splice(i, 1);
+      }
+      for (i = sparks.length - 1; i >= 0; i--) {
+        s = sparks[i];
+        s.age += dt;
+        if (s.age >= s.life) { sparks.splice(i, 1); continue; }
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        var drag = Math.exp(-3.1 * dt);
+        s.vx *= drag;
+        s.vy *= drag;
+      }
+    }
+
+    function render(time) {
+      ctx.clearRect(0, 0, W, H);
+      var i, j, p, q, dx, dy, d, d2, t;
+      var nowSec = time * 0.001;
+
+      for (i = 0; i < particles.length; i++) {
+        p = particles[i];
+        p.px = p.x;
+        p.py = p.y;
+        if (pointer.active) {
+          dx = p.x - pointer.x;
+          dy = p.y - pointer.y;
+          d2 = dx * dx + dy * dy;
+          if (d2 < 170 * 170 && d2 > 0.01) {
+            d = Math.sqrt(d2);
+            t = 1 - d / 170;
+            t = t * t * 22;
+            p.px += (dx / d) * t;
+            p.py += (dy / d) * t;
+          }
+        }
+      }
+
+      ctx.lineWidth = 1;
+      var link2 = linkDist * linkDist;
+      for (i = 0; i < particles.length; i++) {
+        p = particles[i];
+        for (j = i + 1; j < particles.length; j++) {
+          q = particles[j];
+          dx = p.px - q.px;
+          dy = p.py - q.py;
+          d2 = dx * dx + dy * dy;
+          if (d2 > link2) continue;
+          d = Math.sqrt(d2);
+          t = 1 - d / linkDist;
+          ctx.strokeStyle = rgba(accent, t * t * 0.17);
+          ctx.beginPath();
+          ctx.moveTo(p.px, p.py);
+          ctx.lineTo(q.px, q.py);
+          ctx.stroke();
+        }
+      }
+
+      if (pointer.active) {
+        var pointerR = 190;
+        var pointerR2 = pointerR * pointerR;
+        for (i = 0; i < particles.length; i++) {
+          p = particles[i];
+          dx = p.px - pointer.x;
+          dy = p.py - pointer.y;
+          d2 = dx * dx + dy * dy;
+          if (d2 > pointerR2) continue;
+          d = Math.sqrt(d2);
+          t = 1 - d / pointerR;
+          ctx.strokeStyle = rgba(accent2, t * t * 0.32);
+          ctx.beginPath();
+          ctx.moveTo(pointer.x, pointer.y);
+          ctx.lineTo(p.px, p.py);
+          ctx.stroke();
+        }
+      }
+
+      for (i = 0; i < particles.length; i++) {
+        p = particles[i];
+        var twinkle = 0.68 + 0.32 * Math.sin(nowSec * p.speed + p.phase);
+        var col = p.kind === 1 ? accent : (p.kind === 2 ? accent2 : null);
+        var base = (p.kind === 0 ? 0.5 : 0.68) * twinkle * (0.55 + p.depth * 0.32);
+        if (p.kind !== 0 || p.r > 1.65) {
+          ctx.fillStyle = col ? rgba(col, base * 0.18) : rgba(INK, base * 0.12);
+          ctx.beginPath();
+          ctx.arc(p.px, p.py, p.r * 3.1, 0, TAU);
+          ctx.fill();
+        }
+        ctx.fillStyle = col ? rgba(col, base + 0.24) : rgba(INK, base + 0.16);
+        ctx.beginPath();
+        ctx.arc(p.px, p.py, p.r, 0, TAU);
+        ctx.fill();
+      }
+
+      for (i = 0; i < ripples.length; i++) {
+        var rp = ripples[i];
+        var rt = clamp(rp.age / rp.dur, 0, 1);
+        var eased = 1 - Math.pow(1 - rt, 3);
+        var rad = rp.max * eased;
+        var ra = (1 - rt) * (1 - rt);
+        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = rgba(accent, ra * 0.58);
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rad, 0, TAU);
+        ctx.stroke();
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = rgba(INK, ra * 0.24);
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rad * 0.62, 0, TAU);
+        ctx.stroke();
+        ctx.strokeStyle = rgba(accent2, ra * 0.22);
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rad + 10, 0, TAU);
+        ctx.stroke();
+      }
+
+      for (i = 0; i < sparks.length; i++) {
+        var sp = sparks[i];
+        var sk = 1 - sp.age / sp.life;
+        var sc = sp.kind === 1 ? accent2 : (sp.kind === 2 ? accent : null);
+        ctx.fillStyle = sc ? rgba(sc, sk * 0.8) : rgba(INK, sk * 0.65);
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r * (0.45 + sk * 0.75), 0, TAU);
+        ctx.fill();
+      }
+    }
+
+    function pulse(x, y) {
+      if (W <= 0 || H <= 0) return;
+      if (ripples.length >= 6) ripples.shift();
+      ripples.push({ x: x, y: y, age: 0, dur: rand(0.78, 1.02), max: rand(118, 168) });
+      var count = 8 + Math.floor(Math.random() * 4);
+      var i;
+      for (i = 0; i < count; i++) {
+        if (sparks.length >= 72) sparks.shift();
+        var ang = rand(0, TAU);
+        var spd = rand(55, 210);
+        sparks.push({
+          x: x, y: y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          age: 0,
+          life: rand(0.45, 0.95),
+          r: rand(1.1, 2.3),
+          kind: i % 4 === 0 ? 1 : (i % 5 === 0 ? 2 : 0)
+        });
+      }
+      for (i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        var dx = p.x - x;
+        var dy = p.y - y;
+        var d = Math.sqrt(dx * dx + dy * dy);
+        if (d > 0.5 && d < 220) {
+          var force = 1 - d / 220;
+          force = force * force * 185;
+          p.kx = clamp(p.kx + (dx / d) * force, -280, 280);
+          p.ky = clamp(p.ky + (dy / d) * force, -280, 280);
+        }
+      }
+    }
+
+    function resize() {
+      W = Math.max(1, fx.clientWidth || window.innerWidth);
+      H = Math.max(1, fx.clientHeight || window.innerHeight);
+      DPR = Math.min(window.devicePixelRatio || 1, 1.75);
+      canvas.width = Math.round(W * DPR);
+      canvas.height = Math.round(H * DPR);
+      canvas.style.width = W + 'px';
+      canvas.style.height = H + 'px';
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      linkDist = clamp(Math.min(W, H) * 0.16, 112, 150);
+      var target = targetCount();
+      while (particles.length < target) particles.push(seedParticle());
+      if (particles.length > target) particles.length = target;
+      for (var i = 0; i < particles.length; i++) {
+        particles[i].x = clamp(particles[i].x, -24, W + 24);
+        particles[i].y = clamp(particles[i].y, -24, H + 24);
+      }
+      ctx.clearRect(0, 0, W, H);
+      if (reduceMotion) render(0);
+    }
+
+    function onPointerMove(e) {
+      if (e.pointerType === 'touch') return;
+      pointer.tx = e.clientX;
+      pointer.ty = e.clientY;
+      if (!pointer.active) {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+        if (spot) {
+          spot.style.transform = 'translate3d(' + pointer.x.toFixed(1) + 'px,' + pointer.y.toFixed(1) + 'px,0)';
+          lastSpotT = spot.style.transform;
+          spot.classList.add('is-on');
+        }
+      }
+    }
+
+    function clearPointer() {
+      if (!pointer.active) return;
+      pointer.active = false;
+      if (spot) spot.classList.remove('is-on');
+    }
+
+    function onPointerDown(e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      pulse(e.clientX, e.clientY);
+    }
+
+    function onScroll() {
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var dy = y - scroll.lastY;
+      scroll.lastY = y;
+      scroll.vel = clamp(scroll.vel + dy * 2.2, -260, 260);
+    }
+
+    function frame(now) {
+      if (!running) return;
+      if (!lastT) lastT = now;
+      var dt = (now - lastT) / 1000;
+      lastT = now;
+      if (dt > 0.05) dt = 0.05;
+      if (dt < 0) dt = 0;
+      update(dt);
+      render(now);
+      raf = window.requestAnimationFrame(frame);
+    }
+
+    function start() {
+      if (reduceMotion || running || paused) return;
+      running = true;
+      lastT = 0;
+      raf = window.requestAnimationFrame(frame);
+    }
+
+    function stop() {
+      running = false;
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = 0;
+    }
+
+    function scheduleResize() {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(function () {
+        resizeTimer = 0;
+        resize();
+      }, 120);
+    }
+
+    readPalette();
+    resize();
+    if (reduceMotion) {
+      document.addEventListener('themechange', function () {
+        readPalette();
+        render(0);
+      });
+      window.addEventListener('resize', scheduleResize);
+      return;
+    }
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerdown', onPointerDown, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('blur', clearPointer);
+    document.addEventListener('mouseout', function (e) { if (!e.relatedTarget) clearPointer(); });
+    document.addEventListener('themechange', readPalette);
+    document.addEventListener('visibilitychange', function () {
+      paused = document.hidden;
+      if (paused) stop(); else start();
+    });
+    window.addEventListener('resize', scheduleResize);
+    window.addEventListener('pagehide', stop);
+    paused = document.hidden;
+    if (!paused) start();
   })();
 
   /* ---------- copy buttons ---------- */

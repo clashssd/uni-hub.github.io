@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261219b" />
+  <link rel="stylesheet" href="styles.css?v=20261219c" />
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
   {
@@ -66,9 +66,12 @@
   </svg>
 
   <!-- Ambient background -->
-  <div class="bg-fx" aria-hidden="true">
+  <div class="bg-fx" id="bgFx" aria-hidden="true">
+    <div class="bg-aurora"><i></i><i></i></div>
     <div class="bg-glow"></div>
     <div class="bg-grid"></div>
+    <canvas class="bg-canvas" id="bgCanvas"></canvas>
+    <div class="bg-spot" id="bgSpot"></div>
   </div>
   <div class="grain" aria-hidden="true"></div>
 
@@ -201,18 +204,20 @@
           </div>
         </div>
         <div class="hero-theme-bar">
-          <span class="hero-theme-label" data-i18n="hero.themes.label">Try a palette</span>
-          <div class="theme-dots" role="group" aria-label="Theme palette">
-            <button class="theme-dot" type="button" data-theme="oled" style="--dot:#e94560" aria-label="OLED"></button>
-            <button class="theme-dot" type="button" data-theme="indigo" style="--dot:#7d8bff" aria-label="Indigo"></button>
-            <button class="theme-dot" type="button" data-theme="cyan" style="--dot:#22d3ee" aria-label="Cyan"></button>
-            <button class="theme-dot" type="button" data-theme="mint" style="--dot:#34d399" aria-label="Mint"></button>
-            <button class="theme-dot" type="button" data-theme="violet" style="--dot:#a78bfa" aria-label="Violet"></button>
-            <button class="theme-dot" type="button" data-theme="ember" style="--dot:#fb923c" aria-label="Ember"></button>
-            <button class="theme-dot" type="button" data-theme="rose" style="--dot:#f472b6" aria-label="Rose"></button>
-            <button class="theme-dot" type="button" data-theme="aqua" style="--dot:#2dd4bf" aria-label="Aqua"></button>
+          <div class="hero-theme-now">
+            <span class="hero-theme-swatch" aria-hidden="true"></span>
+            <span class="hero-theme-label" data-i18n="hero.themes.label">Active palette</span>
+            <strong id="heroThemeNow">OLED</strong>
           </div>
+          <a class="hero-theme-link" href="#themes">
+            <span data-i18n="hero.themes.cta">Change in Theme Studio</span>
+            <svg class="ic ic-xs"><use href="#i-arrow-right"></use></svg>
+          </a>
         </div>
+        <p class="ambient-hint">
+          <span class="ambient-hint-dot" aria-hidden="true"></span>
+          <span data-i18n="hero.ambient.hint">Move your cursor or tap — the background reacts</span>
+        </p>
       </div>
     </section>
 
@@ -394,17 +399,21 @@
             <div class="card-head"><span class="card-k" data-i18n="feat.themes.k">Themes</span><span class="card-idx">02</span></div>
             <h3 data-i18n="feat.themes.t">20 palettes. One switch.</h3>
             <p data-i18n="feat.themes.d"></p>
-            <div class="swatches" role="group" aria-label="Theme palettes">
-              <button class="swatch" type="button" data-theme="oled" style="--dot:#e94560" aria-label="OLED"></button>
-              <button class="swatch" type="button" data-theme="indigo" style="--dot:#7d8bff" aria-label="Indigo"></button>
-              <button class="swatch" type="button" data-theme="cyan" style="--dot:#22d3ee" aria-label="Cyan"></button>
-              <button class="swatch" type="button" data-theme="mint" style="--dot:#34d399" aria-label="Mint"></button>
-              <button class="swatch" type="button" data-theme="violet" style="--dot:#a78bfa" aria-label="Violet"></button>
-              <button class="swatch" type="button" data-theme="ember" style="--dot:#fb923c" aria-label="Ember"></button>
-              <button class="swatch" type="button" data-theme="rose" style="--dot:#f472b6" aria-label="Rose"></button>
-              <button class="swatch" type="button" data-theme="aqua" style="--dot:#2dd4bf" aria-label="Aqua"></button>
+            <div class="theme-ribbon" aria-hidden="true">
+              <i style="--dot:#e94560"></i>
+              <i style="--dot:#7d8bff"></i>
+              <i style="--dot:#22d3ee"></i>
+              <i style="--dot:#34d399"></i>
+              <i style="--dot:#a78bfa"></i>
+              <i style="--dot:#fb923c"></i>
+              <i style="--dot:#f472b6"></i>
+              <i style="--dot:#2dd4bf"></i>
             </div>
-            <p class="card-hint" data-i18n="feat.themes.hint">Click a colour — the page follows.</p>
+            <p class="card-hint" data-i18n="feat.themes.hint">Eight live palettes. One switch in the Theme Studio.</p>
+            <a class="text-link card-link" href="#themes">
+              <span data-i18n="feat.themes.link">Open Theme Studio</span>
+              <svg class="ic ic-sm"><use href="#i-arrow-right"></use></svg>
+            </a>
           </div>
         </article>
 
@@ -764,7 +773,7 @@
           <span class="theme-card-name" data-i18n="themes.more">More palettes inside the app</span>
         </div>
       </div>
-      <p class="themes-note reveal" data-i18n="themes.note">Saved to this browser only. Every palette also ships inside the desktop app.</p>
+      <p class="themes-note reveal" data-i18n="themes.note">Saved to this browser only. The ambient background and every surface re-tint with your pick — and all palettes ship inside the desktop app.</p>
     </section>
 
     <!-- ═════════ ARCHITECTURE ═════════ -->
@@ -1083,7 +1092,7 @@ cargo tauri build
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="i18n.js?v=20261219b"></script>
-  <script src="main.js?v=20261219b"></script>
+  <script src="i18n.js?v=20261219c"></script>
+  <script src="main.js?v=20261219c"></script>
 </body>
 </html>
