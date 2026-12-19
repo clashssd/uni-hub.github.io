@@ -955,7 +955,7 @@
       if (hss) hss.textContent = t(demo.stopped ? 'demo.sys.stopped' : 'demo.home.enabled');
     }
     var pm = $('#procMem');
-    if (pm) pm.textContent = demo.stopped ? '—' : demo.mem + ' MB';
+    if (pm) pm.textContent = demo.stopped ? 'вЂ”' : demo.mem + ' MB';
   }
 
   function setView(view) {
