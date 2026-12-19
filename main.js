@@ -1103,6 +1103,7 @@
     platform: ['windows'],
     repoUrl: 'https://github.com/clashssd/search-work-plugin',
     icon: 'assets/logo.png',
+    i18n: 'mkt',
     features: [
       { ic: 'i-search', t: 'mkt.f1.t', d: 'mkt.f1.d' },
       { ic: 'i-file',   t: 'mkt.f2.t', d: 'mkt.f2.d' },
@@ -1111,8 +1112,32 @@
       { ic: 'i-chart',  t: 'mkt.f5.t', d: 'mkt.f5.d' },
       { ic: 'i-send',   t: 'mkt.f6.t', d: 'mkt.f6.d' }
     ]
+  }, {
+    id: 'win-customizer',
+    name: 'WinCustomizer',
+    version: '0.1.1',
+    category: 'utils',
+    platform: ['windows'],
+    repoUrl: 'https://github.com/clashssd/win-customizer-plugin',
+    getUrl: 'https://github.com/clashssd/win-customizer-plugin/releases/tag/v0.1.1',
+    icon: 'assets/win-customizer.png',
+    i18n: 'wc',
+    features: [
+      { ic: 'i-cpu',      t: 'wc.f1.t', d: 'wc.f1.d' },
+      { ic: 'i-play',     t: 'wc.f2.t', d: 'wc.f2.d' },
+      { ic: 'i-plug',     t: 'wc.f3.t', d: 'wc.f3.d' },
+      { ic: 'i-settings', t: 'wc.f4.t', d: 'wc.f4.d' },
+      { ic: 'i-layers',   t: 'wc.f5.t', d: 'wc.f5.d' },
+      { ic: 'i-shield',   t: 'wc.f6.t', d: 'wc.f6.d' }
+    ]
   }];
   var catState = { os: 'all', cat: 'all', query: '' };
+
+  // Each plugin carries its own i18n key prefix so card copy can be
+  // translated per plugin while sharing the same explorer layout.
+  function pkey(p, suffix) {
+    return (p.i18n || 'mkt') + '.' + suffix;
+  }
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -1131,24 +1156,24 @@
         '<div class="plugin-head">' +
           '<span class="plugin-icon"><img src="' + p.icon + '" alt="" width="34" height="34" /></span>' +
           '<div class="plugin-title"><h3>' + esc(p.name) + '<span class="plugin-ver">v' + esc(p.version) + '</span></h3>' +
-          '<small class="plugin-tagline">' + t('mkt.card.tagline') + '</small></div>' +
-          '<span class="plugin-available"><i></i>' + t('mkt.card.available') + '</span>' +
+          '<small class="plugin-tagline">' + t(pkey(p, 'card.tagline')) + '</small></div>' +
+          '<span class="plugin-available"><i></i>' + t(pkey(p, 'card.available')) + '</span>' +
         '</div>' +
-        '<p class="plugin-desc">' + t('mkt.card.desc') + '</p>' +
+        '<p class="plugin-desc">' + t(pkey(p, 'card.desc')) + '</p>' +
         '<div class="plugin-meta">' +
-          '<span>' + icon('i-cpu', 'ic-xs') + t('mkt.card.platform') + '</span>' +
-          '<span>' + icon('i-terminal', 'ic-xs') + t('mkt.card.lang') + '</span>' +
-          '<span>' + icon('i-file', 'ic-xs') + t('mkt.card.open') + '</span>' +
-          '<span>' + icon('i-refresh', 'ic-xs') + t('mkt.card.deps') + '</span>' +
+          '<span>' + icon('i-cpu', 'ic-xs') + t(pkey(p, 'card.platform')) + '</span>' +
+          '<span>' + icon('i-terminal', 'ic-xs') + t(pkey(p, 'card.lang')) + '</span>' +
+          '<span>' + icon('i-file', 'ic-xs') + t(pkey(p, 'card.open')) + '</span>' +
+          '<span>' + icon('i-refresh', 'ic-xs') + t(pkey(p, 'card.deps')) + '</span>' +
         '</div>' +
         '<div class="plugin-actions">' +
-          '<a class="btn btn-primary btn-sm" href="#get"><span>' + t('mkt.card.get') + '</span><span class="btn-ring">' + icon('i-download') + '</span></a>' +
-          '<a class="btn btn-ghost btn-sm" href="' + p.repoUrl + '" target="_blank" rel="noopener"><span>' + t('mkt.card.viewSource') + '</span><span class="btn-ring">' + icon('i-arrow-up-right') + '</span></a>' +
+          '<a class="btn btn-primary btn-sm" href="' + (p.getUrl || '#get') + '"' + (p.getUrl ? ' target="_blank" rel="noopener"' : '') + '><span>' + t(pkey(p, 'card.get')) + '</span><span class="btn-ring">' + icon('i-download') + '</span></a>' +
+          '<a class="btn btn-ghost btn-sm" href="' + p.repoUrl + '" target="_blank" rel="noopener"><span>' + t(pkey(p, 'card.viewSource')) + '</span><span class="btn-ring">' + icon('i-arrow-up-right') + '</span></a>' +
         '</div>' +
-        '<p class="plugin-install-note">' + icon('i-check') + '<span>' + t('mkt.card.installNote') + '</span></p>' +
+        '<p class="plugin-install-note">' + icon('i-check') + '<span>' + t(pkey(p, 'card.installNote')) + '</span></p>' +
       '</div>' +
       '<aside class="plugin-features">' +
-        '<span class="plugin-features-t">' + t('mkt.card.features') + '</span>' +
+        '<span class="plugin-features-t">' + t(pkey(p, 'card.features')) + '</span>' +
         '<ul>' + feats + '</ul>' +
       '</aside>' +
     '</article>';
@@ -1173,7 +1198,7 @@
       if (catState.os !== 'all' && p.platform.indexOf(catState.os) === -1) return false;
       if (catState.cat !== 'all' && p.category !== catState.cat) return false;
       if (!q) return true;
-      var hay = [p.name, p.id, t('mkt.card.tagline'), t('mkt.card.desc')];
+      var hay = [p.name, p.id, t(pkey(p, 'card.short')), t(pkey(p, 'card.tagline')), t(pkey(p, 'card.desc'))];
       p.features.forEach(function (f) { hay.push(t(f.t), t(f.d)); });
       return hay.join(' ').toLowerCase().indexOf(q) !== -1;
     });
